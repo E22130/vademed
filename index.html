@@ -63,6 +63,9 @@ main h1{font:600 clamp(28px,3.6vw,40px)/1.15 var(--ser);letter-spacing:-.015em;m
 .fl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
 .fl .btn{padding:3px 12px;font-size:14px}
 .empty{padding:40px 0;color:var(--mu)}
+select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:4px 10px;font:inherit;font-size:14px}
+.ck{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mu)}.fx{align-items:center}
+mark{background:var(--ac2);color:var(--tx);border-radius:2px;padding:0 2px}
 .foot{border-top:1px solid var(--line);padding-block:26px 40px;color:var(--mu);font-size:13px}
 .foot b{display:block;color:var(--tx);font:600 17px var(--ser);margin-bottom:4px}.foot p{max-width:640px;margin:0}
 .scrim{position:fixed;inset:0;background:#0009;z-index:40;display:none}.scrim.on{display:block}
@@ -117,10 +120,10 @@ const SAMPLE=[
 const norm=p=>{p.ss=p.ss&&p.ss.length?p.ss:[p.s];p.s=p.ss[0];if(p.date)p.d=Math.max(0,Math.round((Date.now()-new Date(p.date))/864e5));return p};
 let P=SAMPLE.map(norm),live=false,updated='';
 const L={
-en:{upd:'Updated',source:'Open source page',tag:'Medical research digest',foot:'VadeMed summarises published research for education. It is not medical advice. Planned sources: PubMed, Europe PMC, Crossref, medRxiv, bioRxiv and journal feeds.',home:'Home',saved:'Saved',meet:'Meetings and guidelines',specs:'Specialties',search:'Search papers…',today:'Today in medicine',top:'Top headlines',yours:'Your specialties',choose:'Choose specialties',done:'Done',noSaved:'No saved papers yet. Use the bookmark on any paper to keep it here.',noRes:'No papers match your search.',sample:'Sample data. The live feed appears once the daily update has run.',save:'Save paper',unsave:'Remove from saved',kp:'Key points',abs:'Abstract',explain:'Explain simply',copy:'Copy prompt',copied:'Copied',viewer:'Full-text viewer',viewerNote:'The PDF-style viewer arrives in Stage 4.',settings:'Settings',lang:'Language',theme:'Appearance',key:'AI key (optional)',keyNote:'Stored only in this browser. Never sent to VadeMed.',saveKey:'Save key',clear:'Clear',close:'Close',oa:'Open access',meetNote:'Guideline changes from each meeting will appear here in Stage 5.',all:'All',news:n=>n+' recent papers.',open:'Open',keySaved:'Key saved',dark:'Dark',light:'Light'},
-ar:{upd:'آخر تحديث',source:'فتح صفحة المصدر',tag:'موجز الأبحاث الطبية',foot:'يلخّص VadeMed الأبحاث المنشورة لأغراض تعليمية، وهو ليس نصيحة طبية. المصادر المخطط لها: PubMed وEurope PMC وCrossref وmedRxiv وbioRxiv وخلاصات المجلات.',home:'الرئيسية',saved:'المحفوظات',meet:'المؤتمرات والإرشادات',specs:'التخصصات',search:'ابحث في الأبحاث…',today:'أبرز ما في الطب اليوم',top:'أهم العناوين',yours:'تخصصاتك',choose:'اختر التخصصات',done:'تم',noSaved:'لا توجد أبحاث محفوظة بعد. استخدم أيقونة الحفظ على أي بحث لتجده هنا.',noRes:'لا توجد أبحاث مطابقة لبحثك.',sample:'بيانات تجريبية. يظهر الموجز المباشر بعد تشغيل التحديث اليومي.',save:'حفظ البحث',unsave:'إزالة من المحفوظات',kp:'النقاط الرئيسية',abs:'الملخص',explain:'اشرح ببساطة',copy:'نسخ الطلب',copied:'تم النسخ',viewer:'عارض النص الكامل',viewerNote:'عارض PDF يصل في المرحلة الرابعة.',settings:'الإعدادات',lang:'اللغة',theme:'المظهر',key:'مفتاح الذكاء الاصطناعي (اختياري)',keyNote:'يُحفظ في هذا المتصفح فقط ولا يُرسل إلى VadeMed.',saveKey:'حفظ المفتاح',clear:'مسح',close:'إغلاق',oa:'وصول مفتوح',meetNote:'ستظهر هنا تغييرات الإرشادات الصادرة عن كل مؤتمر في المرحلة الخامسة.',all:'الكل',news:n=>n+' أبحاث حديثة.',open:'فتح',keySaved:'تم حفظ المفتاح',dark:'داكن',light:'فاتح'}};
+en:{upd:'Updated',source:'Open source page',free:'Free full text',any:'Any time',d7:'Last 7 days',d14:'Last 14 days',allsp:'All specialties',snew:'Newest first',srel:'Most relevant',res:n=>n+(n===1?' result':' results'),more:'Show more',exp:'Export file',imp:'Import file',copylist:'Copy as text',lcopied:'List copied',tag:'Medical research digest',foot:'VadeMed summarises published research for education. It is not medical advice. Planned sources: PubMed, Europe PMC, Crossref, medRxiv, bioRxiv and journal feeds.',home:'Home',saved:'Saved',meet:'Meetings and guidelines',specs:'Specialties',search:'Search papers…',today:'Today in medicine',top:'Top headlines',yours:'Your specialties',choose:'Choose specialties',done:'Done',noSaved:'No saved papers yet. Use the bookmark on any paper to keep it here.',noRes:'No papers match your search.',sample:'Sample data. The live feed appears once the daily update has run.',save:'Save paper',unsave:'Remove from saved',kp:'Key points',abs:'Abstract',explain:'Explain simply',copy:'Copy prompt',copied:'Copied',viewer:'Full-text viewer',viewerNote:'The PDF-style viewer arrives in Stage 4.',settings:'Settings',lang:'Language',theme:'Appearance',key:'AI key (optional)',keyNote:'Stored only in this browser. Never sent to VadeMed.',saveKey:'Save key',clear:'Clear',close:'Close',oa:'Open access',meetNote:'Guideline changes from each meeting will appear here in Stage 5.',all:'All',news:n=>n+' recent papers.',open:'Open',keySaved:'Key saved',dark:'Dark',light:'Light'},
+ar:{upd:'آخر تحديث',source:'فتح صفحة المصدر',free:'نص كامل مجاني',any:'أي وقت',d7:'آخر 7 أيام',d14:'آخر 14 يومًا',allsp:'كل التخصصات',snew:'الأحدث أولًا',srel:'الأكثر صلة',res:n=>n+' نتيجة',more:'عرض المزيد',exp:'تصدير ملف',imp:'استيراد ملف',copylist:'نسخ كنص',lcopied:'تم نسخ القائمة',tag:'موجز الأبحاث الطبية',foot:'يلخّص VadeMed الأبحاث المنشورة لأغراض تعليمية، وهو ليس نصيحة طبية. المصادر المخطط لها: PubMed وEurope PMC وCrossref وmedRxiv وbioRxiv وخلاصات المجلات.',home:'الرئيسية',saved:'المحفوظات',meet:'المؤتمرات والإرشادات',specs:'التخصصات',search:'ابحث في الأبحاث…',today:'أبرز ما في الطب اليوم',top:'أهم العناوين',yours:'تخصصاتك',choose:'اختر التخصصات',done:'تم',noSaved:'لا توجد أبحاث محفوظة بعد. استخدم أيقونة الحفظ على أي بحث لتجده هنا.',noRes:'لا توجد أبحاث مطابقة لبحثك.',sample:'بيانات تجريبية. يظهر الموجز المباشر بعد تشغيل التحديث اليومي.',save:'حفظ البحث',unsave:'إزالة من المحفوظات',kp:'النقاط الرئيسية',abs:'الملخص',explain:'اشرح ببساطة',copy:'نسخ الطلب',copied:'تم النسخ',viewer:'عارض النص الكامل',viewerNote:'عارض PDF يصل في المرحلة الرابعة.',settings:'الإعدادات',lang:'اللغة',theme:'المظهر',key:'مفتاح الذكاء الاصطناعي (اختياري)',keyNote:'يُحفظ في هذا المتصفح فقط ولا يُرسل إلى VadeMed.',saveKey:'حفظ المفتاح',clear:'مسح',close:'إغلاق',oa:'وصول مفتوح',meetNote:'ستظهر هنا تغييرات الإرشادات الصادرة عن كل مؤتمر في المرحلة الخامسة.',all:'الكل',news:n=>n+' أبحاث حديثة.',open:'فتح',keySaved:'تم حفظ المفتاح',dark:'داكن',light:'فاتح'}};
 let lang=ST.get('lang','en'),theme=ST.get('theme','dark'),follows=ST.get('follows',['cardiology','oncology','neurology']),saved=ST.get('saved',[]),q='',open=null,picking=false,exp=false,setOn=false,ft='all',copied=false,keyMsg=false;
-const t=k=>L[lang][k];let li=1;saved=saved.map(String);let sp=ST.get('savedp',{});const getP=id=>P.find(p=>String(p.id)===String(id))||sp[id];const isS=p=>saved.includes(String(p.id));
+const t=k=>L[lang][k];let li=1;saved=saved.map(String);let sp=ST.get('savedp',{});const getP=id=>P.find(p=>String(p.id)===String(id))||(sp[id]?norm(sp[id]):undefined);let F={ty:[],oa:false,days:0,sort:'new',sp:''},lim=30,lc=false;const isS=p=>saved.includes(String(p.id));
 const route=()=>location.hash.slice(1)||'home';
 const sn=id=>SP.find(s=>s[0]===id)[li];
 const fd=d=>{const x=new Date();x.setDate(x.getDate()-d);return new Intl.DateTimeFormat(lang==='ar'?'ar-EG':'en-GB',{day:'numeric',month:'short'}).format(x)};
@@ -128,21 +131,37 @@ const bm='<svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 3h12v18l-6
 const ty=p=>TY[p.y][lang==='ar'?1:0];
 const lock='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>';
 const meta=(p,m)=>`<div class="meta"><span class="ty">${ty(p)}</span>${m==='s'||m==='c'?'':`<span>${sn(p.s)}</span>`}${p.o?`<span>${lock}${t('oa')}</span>`:''}<span>${fd(p.d)}</span></div>`;
-const row=(p,m)=>`<article class="row"><div>${meta(p,m)}<h3><button data-open="${p.id}">${esc(p.t)}</button></h3>${m==='c'?'':`<p class="sd">${esc(p.k[0]||'')}</p>`}</div><button class="sv ${isS(p)?'on':''}" data-save="${p.id}" aria-label="${isS(p)?t('unsave'):t('save')}">${bm}</button></article>`;
+const row=(p,m)=>`<article class="row"><div>${meta(p,m)}<h3><button data-open="${p.id}">${H(p.t)}</button></h3>${m==='c'?'':`<p class="sd">${H(p.k[0]||'')}</p>`}</div><button class="sv ${isS(p)?'on':''}" data-save="${p.id}" aria-label="${isS(p)?t('unsave'):t('save')}">${bm}</button></article>`;
 const byNew=a=>[...a].sort((x,y)=>x.d-y.d||String(x.id).localeCompare(String(y.id)));
 function home(){
  const all=byNew(P),lead=all[0],rest=all.slice(1,6);
  const rail=`<aside class="rail"><div class="sec"><h2>${t('yours')}</h2></div>${follows.map(id=>`<a class="rh" href="#${id}">${sn(id)}</a>${byNew(P.filter(p=>p.ss.includes(id))).slice(0,2).map(p=>row(p,'c')).join('')}`).join('')}<button class="lnk" data-pick>${picking?t('done'):t('choose')}</button>${picking?`<div class="fl">${SP.map(s=>`<button class="btn ${follows.includes(s[0])?'on':''}" data-follow="${s[0]}">${s[li]}</button>`).join('')}</div>`:''}</aside>`;
  return `<div class="grid"><section><div class="sec"><h2>${t('today')}</h2></div><article class="lead">${meta(lead)}<h1><button data-open="${lead.id}">${esc(lead.t)}</button></h1><p class="sd">${esc(lead.a)}</p><ul>${lead.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></article><div class="sec"><h2>${t('top')}</h2></div>${rest.map(p=>row(p)).join('')}</section>${rail}</div>`}
-function list(ps,m){return ps.length?byNew(ps).map(p=>row(p,m)).join(''):`<div class="empty">${t('noRes')}</div>`}
+const terms=()=>q?q.toLowerCase().split(/\s+/).filter(x=>x.length>1):[];
+const H=s=>{s=String(s);const w=terms();if(!w.length)return esc(s);const re=new RegExp('('+w.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');return s.split(re).map((x,i)=>i%2?'<mark>'+esc(x)+'</mark>':esc(x)).join('')};
+function score(p,w){const sx=SP.find(x=>x[0]===p.s),T=p.t.toLowerCase(),K=p.k.join(' ').toLowerCase(),A=(p.a||'').toLowerCase(),S=(sx[1]+' '+sx[2]).toLowerCase();let n=0;for(const x of w){const h=(T.includes(x)?3:0)+(K.includes(x)?2:0)+(A.includes(x)?1:0)+(S.includes(x)?1:0);if(!h)return 0;n+=h}return n}
+function apply(ps,w){
+ let r=ps.filter(p=>(!F.ty.length||F.ty.includes(p.y))&&(!F.oa||p.o)&&(!F.days||p.d<=F.days)&&(!F.sp||p.ss.includes(F.sp)));
+ if(w.length)return r.map(p=>[p,score(p,w)]).filter(x=>x[1]).sort((a,b)=>F.sort==='rel'?b[1]-a[1]||a[0].d-b[0].d:a[0].d-b[0].d).map(x=>x[0]);
+ return byNew(r)}
+function bar(showSp,hasQ){
+ const sel=(k,o,v)=>`<select data-f="${k}" aria-label="${k}">${o.map(x=>`<option value="${x[0]}" ${String(x[0])===String(v)?'selected':''}>${x[1]}</option>`).join('')}</select>`;
+ return `<div class="fl">${Object.keys(TY).map(k=>`<button class="btn ${F.ty.includes(k)?'on':''}" data-fty="${k}">${TY[k][lang==='ar'?1:0]}</button>`).join('')}</div><div class="fl fx"><label class="ck"><input type="checkbox" data-f="oa" ${F.oa?'checked':''}>${t('free')}</label>${sel('days',[[0,t('any')],[7,t('d7')],[14,t('d14')]],F.days)}${showSp?sel('sp',[['',t('allsp')],...SP.map(x=>[x[0],x[li]])],F.sp):''}${hasQ?sel('sort',[['new',t('snew')],['rel',t('srel')]],F.sort):''}</div>`}
+function list(ps,m,keep){const a=keep?ps:byNew(ps);return a.length?a.slice(0,lim).map(p=>row(p,m)).join('')+(a.length>lim?`<button class="btn" data-more style="margin-top:16px">${t('more')}</button>`:''):`<div class="empty">${t('noRes')}</div>`}
+function results(){const r=apply(P,terms());return `<h1>“${esc(q)}”</h1><p class="sd" style="margin:0">${t('res')(r.length)}</p>${bar(1,1)}${list(r,'',1)}`}
+function savedView(){const ps=saved.map(getP).filter(Boolean).reverse();return `<h1>${t('saved')}</h1><div class="fl" style="margin-top:4px">${ps.length?`<button class="btn" data-cp>${lc?t('lcopied'):t('copylist')}</button><button class="btn" data-exp>${t('exp')}</button>`:''}<button class="btn" data-imp>${t('imp')}</button><input type="file" id="imp" accept="application/json" hidden></div>`+(ps.length?list(ps,'',1):`<div class="empty">${t('noSaved')}</div>`)}
+const vs=x=>SP.some(s=>s[0]===x)?x:'internal';
+const clean=p=>{const ss=(Array.isArray(p.ss)&&p.ss.length?p.ss:[p.s]).map(String).map(vs);return norm({id:String(p.id),s:ss[0],ss,y:TY[p.y]?p.y:'review',o:!!p.o,date:String(p.date||''),d:+p.d||0,t:String(p.t||''),j:String(p.j||''),k:Array.isArray(p.k)?p.k.map(String):[],a:String(p.a||''),url:String(p.url||'')})};
+function copyList(){const tx=saved.map(getP).filter(Boolean).reverse().map((p,i)=>`${i+1}. ${p.t}\n   ${p.j||''} ${p.date||''}\n   ${p.url||''}`).join('\n\n');try{navigator.clipboard.writeText(tx)}catch(e){}}
+function dl(){try{const b=new Blob([JSON.stringify({saved,papers:sp})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='vademed-saved.json';a.click();URL.revokeObjectURL(a.href)}catch(e){}}
 function spec(id){
- const ps=P.filter(p=>p.ss.includes(id)),fl=ps.filter(p=>ft==='all'||p.y===ft);
- return `<div class="grid"><section><h1>${sn(id)}</h1><p class="sd" style="margin:0">${t('news')(ps.length)}</p><div class="fl">${['all',...Object.keys(TY)].map(k=>`<button class="btn ${ft===k?'on':''}" data-ft="${k}">${k==='all'?t('all'):TY[k][lang==='ar'?1:0]}</button>`).join('')}</div>${list(fl,'s')}</section><aside class="rail"><div class="sec"><h2>${t('meet')}</h2></div>${(MT[id]||[]).map(m=>`<div class="mt">${m}</div>`).join('')}<p class="mu small">${t('meetNote')}</p></aside></div>`}
+ const ps=P.filter(p=>p.ss.includes(id)),fl=apply(ps,[]);
+ return `<div class="grid"><section><h1>${sn(id)}</h1><p class="sd" style="margin:0">${t('news')(ps.length)}</p>${bar(0,0)}${list(fl,'s',1)}</section><aside class="rail"><div class="sec"><h2>${t('meet')}</h2></div>${(MT[id]||[]).map(m=>`<div class="mt">${m}</div>`).join('')}<p class="mu small">${t('meetNote')}</p></aside></div>`}
 function meet(){return `<h1>${t('meet')}</h1><p class="sd">${t('meetNote')}</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 40px;margin-top:24px">`+SP.map(s=>`<div><a class="rh" href="#${s[0]}">${s[li]}</a>${(MT[s[0]]||[]).map(m=>`<div class="mt">${m}</div>`).join('')}</div>`).join('')+`</div>`}
 function main(){
- if(q){const n=q.toLowerCase();return `<h1>“${esc(q)}”</h1>`+list(P.filter(p=>(p.t+p.a+p.k.join(' ')+sn(p.s)).toLowerCase().includes(n)))}
+ if(q)return results();
  const r=route();
- if(r==='saved')return `<h1>${t('saved')}</h1>`+(saved.length?list(saved.map(getP).filter(Boolean)):`<div class="empty">${t('noSaved')}</div>`);
+ if(r==='saved')return savedView();
  if(r==='meetings')return meet();
  if(SP.some(s=>s[0]===r))return spec(r);
  return home()}
@@ -171,7 +190,11 @@ document.addEventListener('click',e=>{
  else if(x=g('data-open')){open=x.dataset.open;exp=false;copied=false}
  else if(x=g('data-follow')){const id=x.dataset.follow;follows=follows.includes(id)?follows.filter(i=>i!==id):[...follows,id];ST.set('follows',follows)}
  else if(g('data-pick'))picking=!picking;
- else if(x=g('data-ft'))ft=x.dataset.ft;
+ else if(x=g('data-fty')){const k=x.dataset.fty;F.ty=F.ty.includes(k)?F.ty.filter(i=>i!==k):[...F.ty,k];lim=30}
+ else if(g('data-more'))lim+=30;
+ else if(g('data-cp')){copyList();lc=true}
+ else if(g('data-exp')){dl();return}
+ else if(g('data-imp')){$('#imp').click();return}
  else if(g('data-explain'))exp=!exp;
  else if(g('data-copy')){try{navigator.clipboard.writeText($('#dr').dataset.prompt)}catch(err){}copied=true}
  else if(x=g('data-lang')){lang=x.dataset.lang;ST.set('lang',lang)}
@@ -182,9 +205,15 @@ document.addEventListener('click',e=>{
  else if(e.target.id==='bset')setOn=true;
  else return;
  render()});
-$('#q').addEventListener('input',e=>{q=e.target.value.trim();render()});
-addEventListener('hashchange',()=>{ft='all';q='';$('#q').value='';render();scrollTo(0,0)});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();lim=30;render()});
+addEventListener('hashchange',()=>{F={ty:[],oa:false,days:0,sort:'new',sp:''};lim=30;lc=false;q='';$('#q').value='';render();scrollTo(0,0)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&(open||setOn)){open=null;setOn=false;render()}});
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.id==='imp'){const fl=el.files&&el.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);(j.saved||[]).map(String).forEach(id=>{const p=(j.papers||{})[id];if(p&&!saved.includes(id)){sp[id]=clean(p);saved.push(id)}});ST.set('saved',saved);ST.set('savedp',sp);render()}catch(err){}};rd.readAsText(fl);return}
+ const k=el.dataset.f;if(!k)return;
+ if(k==='oa')F.oa=el.checked;else if(k==='days')F.days=+el.value;else if(k==='sp')F.sp=el.value;else if(k==='sort')F.sort=el.value;
+ lim=30;render()});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});
 render();
 fetch('data/papers.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(j&&j.papers&&j.papers.length){P=j.papers.map(norm);live=true;updated=j.updated||'';render()}}).catch(()=>{});
 </script>
