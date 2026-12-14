@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """VadeMed daily pipeline: PubMed + medRxiv -> data/papers.json (standard library only)."""
-import datetime as dt, hashlib, json, os, re, sys, time
+import datetime as dt, email.utils, hashlib, html, json, os, re, sys, time
 import urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
@@ -35,6 +35,14 @@ SPEC = {
  "nephrology": (["Kidney Diseases"], ["chronic kidney disease", "dialysis", "nephropathy", "kidney transplant"]),
  "pulmonology": (["Respiratory Tract Diseases"], ["asthma", "COPD", "pneumonia", "pulmonary"]),
  "orthopedics": (["Musculoskeletal Diseases", "Orthopedic Procedures"], ["fracture", "arthroplasty", "osteoarthritis", "osteoporosis", "rheumatoid"]),
+
+ "geriatrics": (["Geriatrics", "Frailty", "Geriatric Assessment"], ["older adults", "frailty", "falls", "sarcopenia", "nursing home"]),
+ "hematology": (["Hematologic Diseases"], ["anemia", "leukemia", "lymphoma", "thrombosis", "sickle cell", "hemophilia"]),
+ "rheumatology": (["Rheumatic Diseases"], ["rheumatoid arthritis", "lupus", "gout", "spondyloarthritis", "vasculitis"]),
+ "urology": (["Urologic Diseases", "Urology"], ["prostate", "urinary", "bladder", "kidney stone", "urolithiasis"]),
+ "ent": (["Otorhinolaryngologic Diseases"], ["hearing loss", "sinusitis", "tonsillectomy", "otitis", "laryngeal"]),
+ "anesthesiology": (["Anesthesiology", "Anesthesia"], ["anesthesia", "anaesthesia", "analgesia", "nerve block", "perioperative"]),
+ "allimm": (["Hypersensitivity", "Immune System Diseases"], ["allergy", "anaphylaxis", "food allergy", "immunodeficiency", "urticaria"]),
 }
 # medRxiv subject area -> specialty
 MX = {"cardiovascular medicine": "cardiology", "oncology": "oncology", "neurology": "neurology",
@@ -43,7 +51,7 @@ MX = {"cardiovascular medicine": "cardiology", "oncology": "oncology", "neurolog
       "ophthalmology": "ophthalmology", "radiology and imaging": "radiology", "emergency medicine": "emergency",
       "intensive care and critical care medicine": "emergency", "dermatology": "dermatology",
       "gastroenterology": "gastro", "nephrology": "nephrology", "respiratory medicine": "pulmonology",
-      "orthopedics": "orthopedics", "primary care research": "internal", "geriatric medicine": "internal"}
+      "orthopedics": "orthopedics", "primary care research": "internal", "geriatric medicine": "geriatrics", "hematology": "hematology", "rheumatology": "rheumatology", "urology": "urology", "otolaryngology": "ent", "anesthesia": "anesthesiology", "allergy and immunology": "allimm"}
 HIGH = ('("Randomized Controlled Trial"[pt] OR "Meta-Analysis"[pt] OR "Systematic Review"[pt] '
         'OR "Practice Guideline"[pt] OR "Guideline"[pt])')
 
@@ -197,6 +205,108 @@ def medrxiv():
     return found
 
 
+# ---- news: headlines from reputable outlets; the biggest story is picked by authority, coverage and recency ----
+NEWS_DAYS = 5
+# (name, feed address, authority 1-3). A feed that fails is skipped and reported in the log.
+FEEDS = [
+    ("WHO", "https://www.who.int/rss-feeds/news-english.xml", 3),
+    ("FDA", "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml", 3),
+    ("STAT", "https://www.statnews.com/feed/", 2),
+    ("MedPage Today", "https://www.medpagetoday.com/rss/headlines.xml", 2),
+    ("BBC Health", "http://feeds.bbci.co.uk/news/health/rss.xml", 2),
+    ("NPR Health", "https://feeds.npr.org/1128/rss.xml", 2),
+    ("ScienceDaily", "https://www.sciencedaily.com/rss/health_medicine.xml", 1),
+    ("Medical Xpress", "https://medicalxpress.com/rss-feed/breaking/", 1),
+]
+STOP = set("that with from this will have after about their they were been into than more over also says said study new news health could first among between during".split())
+
+
+def _text(el, *names):
+    for ch in el:
+        if ch.tag.split("}")[-1] in names and (ch.text or "").strip():
+            return ch.text.strip()
+    return ""
+
+
+def _link(el):
+    for ch in el:
+        if ch.tag.split("}")[-1] == "link":
+            h = ch.get("href")
+            if h and ch.get("rel", "alternate") == "alternate": return h
+            if (ch.text or "").strip(): return ch.text.strip()
+    return ""
+
+
+def _when(s):
+    try:
+        d = email.utils.parsedate_to_datetime(s)
+    except Exception:
+        try:
+            d = dt.datetime.fromisoformat(s.strip().replace("Z", "+00:00"))
+        except Exception:
+            return None
+    if d.tzinfo is None: d = d.replace(tzinfo=dt.timezone.utc)
+    return d.astimezone(dt.timezone.utc)
+
+
+def parse_feed(raw, src, tier):
+    out = []
+    for el in ET.fromstring(raw).iter():
+        if el.tag.split("}")[-1] not in ("item", "entry"): continue
+        title = html.unescape(re.sub(r"<[^>]+>", "", _text(el, "title"))).strip()
+        when = _when(_text(el, "pubDate", "published", "updated", "date"))
+        url = _link(el)
+        if not (title and url.startswith("http") and when): continue
+        summ = html.unescape(re.sub(r"<[^>]+>", " ", _text(el, "description", "summary", "content")))
+        out.append({"title": title, "url": url, "src": src, "tier": tier, "w": when,
+                    "date": when.strftime("%Y-%m-%dT%H:%M:%SZ"), "sum": clip(summ, 300)})
+    return out
+
+
+def toks(s):
+    return {w for w in re.findall(r"[a-z0-9]{4,}", s.lower()) if w not in STOP}
+
+
+def similar(a, b):
+    i = len(a & b)
+    return i >= 3 or (i > 0 and i / len(a | b) >= 0.4)
+
+
+def fetch_news():
+    items = []
+    for src, url, tier in FEEDS:
+        raw = get(url, tries=2)
+        if not raw:
+            print("feed failed:", src, file=sys.stderr); continue
+        try:
+            got = parse_feed(raw, src, tier)
+        except Exception as e:
+            print("feed unreadable:", src, e, file=sys.stderr); continue
+        print("news", src, len(got), "items"); items += got
+        time.sleep(0.3)
+    now = dt.datetime.now(dt.timezone.utc)
+    items = [i for i in items if dt.timedelta(0) <= now - i["w"] <= dt.timedelta(days=NEWS_DAYS) or (i["w"] > now and (i["w"] - now) < dt.timedelta(hours=1))]
+    for i in items: i["tk"] = toks(i["title"])
+    for i in items:
+        outlets = {j["src"] for j in items if j is not i and j["src"] != i["src"]
+                   and abs((j["w"] - i["w"]).days) <= 3 and similar(i["tk"], j["tk"])}
+        i["cov"] = 1 + len(outlets)
+        age = max(0, (now - i["w"]).total_seconds() / 86400)
+        i["score"] = round(i["tier"] * 2 + i["cov"] * 3 + max(0, 3 - age), 2)
+    items.sort(key=lambda i: i["score"], reverse=True)
+    kept = []
+    for i in items:                       # keep one item per story
+        if any(similar(i["tk"], k["tk"]) for k in kept): continue
+        kept.append(i)
+        if len(kept) >= 30: break
+    for i in kept:
+        low = i["title"].lower()
+        i["ss"] = [sid for sid, (mesh, kws) in SPEC.items() if any(k.lower() in low for k in kws)][:3]
+        i["id"] = "nw" + hashlib.md5(i["url"].encode()).hexdigest()[:10]
+        del i["w"], i["tk"]
+    return kept
+
+
 def main():
     found = {}
     for name, fn in (("PubMed", pubmed), ("medRxiv", medrxiv)):
@@ -205,20 +315,30 @@ def main():
         except Exception as e:  # one source failing must not stop the others
             print(name, "failed:", e, file=sys.stderr)
     if not found:
-        sys.exit("No papers fetched from any source; keeping the previous data.")
+        print("No new papers fetched from any source.", file=sys.stderr)
     try:
-        with open(OUT, encoding="utf8") as f: old = {p["id"]: p for p in json.load(f)["papers"]}
+        with open(OUT, encoding="utf8") as f: oldj = json.load(f); old = {p["id"]: p for p in oldj["papers"]}
     except Exception:
-        old = {}
+        oldj, old = {}, {}
     old.update(found)
     cut = (dt.date.today() - dt.timedelta(days=KEEP_DAYS)).isoformat()
     papers = sorted((p for p in old.values() if p["date"] >= cut and p.get("ss")), key=lambda p: p["date"], reverse=True)
     for p in papers: p["s"] = p["ss"][0]
+    news = []
+    try:
+        news = fetch_news()
+    except Exception as e:
+        print("news failed:", e, file=sys.stderr)
+    news = news or oldj.get("news", [])
+    if not found and not news:
+        sys.exit("Nothing fetched from any source; keeping the previous data.")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(os.path.join(os.path.dirname(OUT), "config.json"), "w", encoding="utf8") as f:   # lets the page run live updates
+        json.dump({"spec": {k: {"mesh": v[0], "kw": v[1]} for k, v in SPEC.items()}, "high": HIGH}, f, ensure_ascii=False)
     with open(OUT, "w", encoding="utf8") as f:
         json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "count": len(papers),
-                   "papers": papers}, f, ensure_ascii=False, separators=(",", ":"))
-    print("Saved", len(papers), "papers")
+                   "papers": papers, "news": news}, f, ensure_ascii=False, separators=(",", ":"))
+    print("Saved", len(papers), "papers and", len(news), "news items")
 
 
 if __name__ == "__main__":
