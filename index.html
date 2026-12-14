@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>VadeMed: medical research, daily</title>
+<meta name="claude:search" content="VadeMed is a dark, minimal medical research reader for students. Browse papers by specialty, save papers, search, and read key-point summaries, with an English and Arabic interface. This first version runs on sample data. Similar to a journal-feed or paper-tracker app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0A0D12;--hd:#0F141B;--s1:#121821;--s2:#1B222D;--line:#242C38;--tx:#E6EAF0;--mu:#8D97A7;--ac:#5B9BFF;--ac2:#15284A;--on:#06101F;--ser:"Source Serif 4",Georgia,serif;--d:1;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html[data-theme=light]{--bg:#F3F5F8;--hd:#fff;--s1:#fff;--s2:#E9EDF3;--line:#D5DBE5;--tx:#11161D;--mu:#576173;--ac:#1D63D6;--ac2:#DCE7FA;--on:#fff;color-scheme:light}
+html[dir=rtl]{--d:-1;--ser:"IBM Plex Sans Arabic",system-ui,sans-serif}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.6 "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:30}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0;text-align:start}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:32px}
+.notice{background:var(--ac2);font-size:13px;text-align:center;padding:6px 16px}
+.mast{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hd);border-bottom:1px solid var(--line)}
+.mastin{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:16px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:600 24px var(--ser);letter-spacing:-.01em}
+.logo svg{color:var(--ac)}
+.logo small{font:400 13px "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif;color:var(--mu);padding-inline-start:14px;margin-inline-start:4px;border-inline-start:1px solid var(--line)}
+.tools{display:flex;gap:10px;flex:1;max-width:460px}
+.tools input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 12px}
+.tools input::placeholder{color:var(--mu)}
+.btn{border:1px solid var(--line);border-radius:4px;padding:7px 14px;background:transparent}
+.btn:hover{border-color:var(--ac);color:var(--ac)}
+.btn.p{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:500}
+.btn.on{border-color:var(--ac);color:var(--ac);background:var(--ac2)}
+.tabs{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.tabs a{padding:8px 0;color:var(--mu);font-size:14px;border-bottom:2px solid transparent}
+.tabs a:hover{color:var(--tx)}.tabs a.on{color:var(--tx);border-color:var(--ac)}
+.tabs i{border-inline-start:1px solid var(--line);margin-block:8px}
+main{padding-block:36px 56px;min-height:60vh}
+main h1{font:600 clamp(28px,3.6vw,40px)/1.15 var(--ser);letter-spacing:-.015em;margin:0 0 8px}
+#main>h1,#main>.row,#main>.empty,#main>p{max-width:780px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px}
+.sec{margin-top:40px}.sec:first-child{margin-top:0}
+.sec h2{font:600 14px "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif;border-top:2px solid var(--tx);padding-top:8px;margin:0 0 4px}
+.lead{padding:18px 0 6px}
+.lead h1{margin:10px 0 12px}.lead h1 button:hover,.row h3 button:hover{color:var(--ac)}
+.lead ul{margin:14px 0 0;padding-inline-start:18px}.lead li{margin:4px 0}
+.sd{color:var(--mu);margin:6px 0 0;font-size:16px;line-height:1.55}
+.meta{display:flex;flex-wrap:wrap;gap:4px 0;font-size:13px;color:var(--mu)}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta span+span{margin-inline-start:12px;padding-inline-start:12px;border-inline-start:1px solid var(--line)}
+.ty,.tag{color:var(--ac);font-weight:500}
+.row{display:flex;gap:16px;justify-content:space-between;padding:18px 0;border-top:1px solid var(--line)}
+.row h3{margin:6px 0 0;font:600 19px/1.35 var(--ser)}
+.row .sd{font-size:14px}
+.rail .row{padding:12px 0}.rail .row h3{font-size:15px}
+.rh{display:block;font-weight:600;margin:20px 0 2px}.rh:hover,.lnk:hover{color:var(--ac)}
+.lnk{color:var(--ac);margin-top:16px}
+.mt{padding:10px 0;border-top:1px solid var(--line)}
+.small{font-size:13px}.mu{color:var(--mu)}
+.sv{color:var(--mu);height:32px;width:32px;display:grid;place-items:center;border-radius:4px;flex:none}
+.sv:hover{color:var(--ac);background:var(--s1)}.sv.on{color:var(--ac)}.sv.on path{fill:currentColor}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.fl .btn{padding:3px 12px;font-size:14px}
+.empty{padding:40px 0;color:var(--mu)}
+.foot{border-top:1px solid var(--line);padding-block:26px 40px;color:var(--mu);font-size:13px}
+.foot b{display:block;color:var(--tx);font:600 17px var(--ser);margin-bottom:4px}.foot p{max-width:640px;margin:0}
+.scrim{position:fixed;inset:0;background:#0009;z-index:40;display:none}.scrim.on{display:block}
+.drawer{position:fixed;inset-block:0;inset-inline-end:0;width:min(580px,100%);background:var(--s1);border-inline-start:1px solid var(--line);z-index:50;padding:calc(24px + env(safe-area-inset-top,0px)) 28px 28px;overflow:auto;transform:translateX(calc(100% * var(--d)));visibility:hidden;transition:transform .22s,visibility .22s}
+.drawer.on{transform:none;visibility:visible}
+.drawer h2{font:600 26px/1.3 var(--ser);margin:14px 0 10px}
+.drawer h4{margin:24px 0 6px;font-size:14px;color:var(--mu);font-weight:500;border-top:1px solid var(--line);padding-top:12px}
+.drawer ul{padding-inline-start:18px;margin:0}
+.rm{display:flex;gap:14px;font-size:13px;color:var(--mu);align-items:center}
+.viewer{margin-top:24px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.viewer .bar{background:var(--s2);padding:8px 14px;font-size:13px;color:var(--mu)}
+.viewer .pg{height:150px;display:grid;place-items:center;color:var(--mu);font-size:14px;text-align:center;padding:16px}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:12px;font:13px/1.5 inherit}
+.modal{position:fixed;inset:0;margin:auto;height:fit-content;width:min(440px,calc(100% - 32px));background:var(--s1);border:1px solid var(--line);border-radius:6px;padding:24px;z-index:50;display:none}
+.modal.on{display:block}
+.modal h4{margin:18px 0 6px;font-size:14px;color:var(--mu);font-weight:500}
+.modal input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;margin:6px 0 10px}
+@media(max-width:860px){.wrap{padding-inline:16px}.grid{grid-template-columns:1fr;gap:12px}.logo small{display:none}.tools{max-width:none;flex-basis:100%}main{padding-block:24px 40px}}
+@media(prefers-reduced-motion:reduce){.drawer{transition:none}}
+</style>
+</head>
+<body>
+<div class="notice" id="notice"></div>
+<header class="mast"><div class="wrap"><div class="mastin"><a class="logo" href="#home"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6.2 2h11.6A1.7 1.7 0 0 1 19.5 3.7V22L12 17.2 4.5 22V3.7A1.7 1.7 0 0 1 6.2 2Z" fill="currentColor"/><path d="M8.3 6.3 12 12.4l3.7-6.1" fill="none" style="stroke:var(--hd)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>VadeMed<small id="tag"></small></a><div class="tools"><input id="q" type="search" autocomplete="off"><button class="btn" id="bset"></button></div></div><nav class="tabs" id="nav"></nav></div></header>
+<main class="wrap" id="main"></main>
+<footer class="wrap foot" id="foot"></footer>
+<div class="scrim" id="scrim" data-close></div>
+<section class="drawer" id="dr" aria-label="Paper"></section>
+<section class="modal" id="set"></section>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ST={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SP=[['cardiology','Cardiology','أمراض القلب'],['oncology','Oncology','الأورام'],['neurology','Neurology','الأعصاب'],['infectious','Infectious disease','الأمراض المعدية'],['endocrinology','Endocrinology','الغدد الصماء'],['pediatrics','Pediatrics','طب الأطفال'],['internal','Internal medicine','الباطنة'],['surgery','Surgery','الجراحة'],['obgyn','Obstetrics & gynecology','النساء والتوليد'],['psychiatry','Psychiatry','الطب النفسي'],['ophthalmology','Ophthalmology','طب العيون'],['radiology','Radiology','الأشعة'],['emergency','Emergency & critical care','الطوارئ والرعاية الحرجة'],['dermatology','Dermatology','الجلدية'],['gastro','Gastroenterology','الجهاز الهضمي'],['nephrology','Nephrology','الكلى'],['pulmonology','Pulmonology','الصدر'],['orthopedics','Orthopedics','العظام']];
+const TY={trial:['Trial','تجربة سريرية'],review:['Review','مراجعة'],meta:['Meta-analysis','تحليل تلوي'],guide:['Guideline','إرشادات'],pre:['Preprint','نسخة أولية']};
+const MT={cardiology:['ESC Congress','ACC Scientific Session','AHA Scientific Sessions'],oncology:['ASCO Annual Meeting','ESMO Congress','ASH Annual Meeting'],neurology:['AAN Annual Meeting','ECTRIMS'],infectious:['IDWeek','ESCMID Global'],endocrinology:['ADA Scientific Sessions','ENDO','EASD Annual Meeting'],pediatrics:['PAS Meeting','ESPID'],internal:['ACP Internal Medicine Meeting'],surgery:['ACS Clinical Congress'],obgyn:['ACOG Annual Meeting','ESHRE'],psychiatry:['APA Annual Meeting','ECNP Congress'],ophthalmology:['AAO Annual Meeting','ARVO','ESCRS'],radiology:['RSNA Annual Meeting','European Congress of Radiology'],emergency:['SCCM Congress','ESICM LIVES'],dermatology:['AAD Annual Meeting','EADV Congress'],gastro:['Digestive Disease Week','UEG Week'],nephrology:['ASN Kidney Week','ERA Congress'],pulmonology:['ATS International Conference','ERS Congress'],orthopedics:['AAOS Annual Meeting','EFORT Congress']};
+const J='Sample Journal';
+const SAMPLE=[
+[1,'cardiology','trial',1,0,'Low-dose versus standard-dose colchicine after myocardial infarction','Compares two dosing schedules in adults after a first heart attack.','Primary outcome is major cardiovascular events at 12 months.','Gastrointestinal tolerability is the main secondary outcome.','Adults recruited within 72 hours of a first myocardial infarction were randomised to two dosing schedules and followed for a year.'],
+[2,'oncology','meta',1,1,'Immunotherapy combinations in advanced melanoma: a network meta-analysis','Pools randomised trials of first-line combinations.','Ranks regimens by progression-free and overall survival.','Flags heterogeneity between trial populations.','A network meta-analysis of first-line regimens, with indirect comparisons where head-to-head trials were missing.'],
+[3,'neurology','trial',0,1,'Timing of anticoagulation after acute ischaemic stroke with atrial fibrillation','Tests early versus delayed start of anticoagulation.','Balances recurrent stroke against haemorrhagic transformation.','Outcomes assessed at 90 days.','Patients were randomised to early or delayed anticoagulation and assessed with a modified Rankin Scale at 90 days.'],
+[4,'infectious','review',1,2,'Antimicrobial resistance in hospital-acquired infections: a narrative review','Summarises resistance trends across common pathogens.','Highlights stewardship measures with the strongest evidence.','Notes gaps in low-resource settings.','This review covers resistance patterns, diagnostics and stewardship strategies in hospital settings.'],
+[5,'endocrinology','trial',1,2,'Once-weekly insulin versus daily basal insulin in type 2 diabetes','Compares a weekly and a daily basal insulin.','Primary outcome is change in HbA1c at 26 weeks.','Hypoglycaemia rates are reported separately.','A 26-week open-label trial in adults with type 2 diabetes who had not used insulin before.'],
+[6,'pediatrics','review',1,3,'Bronchiolitis management: what the current evidence supports','Reviews supportive care, high-flow oxygen and hospital admission criteria.','Explains why routine bronchodilators are not advised.','Lists areas where trial evidence is still thin.','A structured review of guidelines and trials on infant bronchiolitis.'],
+[7,'internal','guide',0,3,'Updated approach to resistant hypertension in primary care','Sets out a stepwise approach to confirming resistant hypertension.','Covers adherence, secondary causes and add-on drug choices.','Gives referral triggers.','A consensus statement describing diagnosis and stepwise treatment of resistant hypertension.'],
+[8,'surgery','trial',1,4,'Enhanced recovery pathways after colorectal surgery: a multicentre trial','Tests a standardised enhanced recovery bundle.','Primary outcome is length of stay.','Complication rates are compared.','A multicentre randomised trial of an enhanced recovery bundle against usual care after elective colorectal resection.'],
+[9,'obgyn','meta',1,4,'Low-dose aspirin for preeclampsia prevention: an updated meta-analysis','Updates pooled estimates on aspirin dose and timing.','Looks at initiation before 16 weeks.','Reports bleeding outcomes.','A meta-analysis of randomised trials of low-dose aspirin started in early pregnancy.'],
+[10,'psychiatry','trial',0,5,'Psychotherapy plus medication for treatment-resistant depression','Tests combined treatment against medication alone.','Primary outcome is remission at 12 weeks.','Follow-up continues to six months.','Adults with treatment-resistant depression were randomised to combined therapy or medication alone.'],
+[11,'radiology','review',1,5,'Artificial intelligence in chest imaging: where it helps and where it does not','Reviews validated uses of AI on chest radiographs and CT.','Discusses dataset bias and external validation.','Outlines reader-workflow integration.','A narrative review of AI tools in chest imaging and the evidence behind them.'],
+[12,'pulmonology','trial',1,6,'Biologic therapy in severe eosinophilic asthma: exacerbation outcomes','Measures annual exacerbation rate on a biologic.','Includes oral corticosteroid sparing.','Reports safety at 52 weeks.','A 52-week randomised trial in adults with severe eosinophilic asthma.']
+].map(a=>({id:a[0],s:a[1],y:a[2],o:a[3],d:a[4],t:a[5],k:[a[6],a[7],a[8]],a:a[9]}));
+const norm=p=>{p.ss=p.ss&&p.ss.length?p.ss:[p.s];p.s=p.ss[0];if(p.date)p.d=Math.max(0,Math.round((Date.now()-new Date(p.date))/864e5));return p};
+let P=SAMPLE.map(norm),live=false,updated='';
+const L={
+en:{upd:'Updated',source:'Open source page',tag:'Medical research digest',foot:'VadeMed summarises published research for education. It is not medical advice. Planned sources: PubMed, Europe PMC, Crossref, medRxiv, bioRxiv and journal feeds.',home:'Home',saved:'Saved',meet:'Meetings and guidelines',specs:'Specialties',search:'Search papers…',today:'Today in medicine',top:'Top headlines',yours:'Your specialties',choose:'Choose specialties',done:'Done',noSaved:'No saved papers yet. Use the bookmark on any paper to keep it here.',noRes:'No papers match your search.',sample:'Sample data. The live feed appears once the daily update has run.',save:'Save paper',unsave:'Remove from saved',kp:'Key points',abs:'Abstract',explain:'Explain simply',copy:'Copy prompt',copied:'Copied',viewer:'Full-text viewer',viewerNote:'The PDF-style viewer arrives in Stage 4.',settings:'Settings',lang:'Language',theme:'Appearance',key:'AI key (optional)',keyNote:'Stored only in this browser. Never sent to VadeMed.',saveKey:'Save key',clear:'Clear',close:'Close',oa:'Open access',meetNote:'Guideline changes from each meeting will appear here in Stage 5.',all:'All',news:n=>n+' recent papers.',open:'Open',keySaved:'Key saved',dark:'Dark',light:'Light'},
+ar:{upd:'آخر تحديث',source:'فتح صفحة المصدر',tag:'موجز الأبحاث الطبية',foot:'يلخّص VadeMed الأبحاث المنشورة لأغراض تعليمية، وهو ليس نصيحة طبية. المصادر المخطط لها: PubMed وEurope PMC وCrossref وmedRxiv وbioRxiv وخلاصات المجلات.',home:'الرئيسية',saved:'المحفوظات',meet:'المؤتمرات والإرشادات',specs:'التخصصات',search:'ابحث في الأبحاث…',today:'أبرز ما في الطب اليوم',top:'أهم العناوين',yours:'تخصصاتك',choose:'اختر التخصصات',done:'تم',noSaved:'لا توجد أبحاث محفوظة بعد. استخدم أيقونة الحفظ على أي بحث لتجده هنا.',noRes:'لا توجد أبحاث مطابقة لبحثك.',sample:'بيانات تجريبية. يظهر الموجز المباشر بعد تشغيل التحديث اليومي.',save:'حفظ البحث',unsave:'إزالة من المحفوظات',kp:'النقاط الرئيسية',abs:'الملخص',explain:'اشرح ببساطة',copy:'نسخ الطلب',copied:'تم النسخ',viewer:'عارض النص الكامل',viewerNote:'عارض PDF يصل في المرحلة الرابعة.',settings:'الإعدادات',lang:'اللغة',theme:'المظهر',key:'مفتاح الذكاء الاصطناعي (اختياري)',keyNote:'يُحفظ في هذا المتصفح فقط ولا يُرسل إلى VadeMed.',saveKey:'حفظ المفتاح',clear:'مسح',close:'إغلاق',oa:'وصول مفتوح',meetNote:'ستظهر هنا تغييرات الإرشادات الصادرة عن كل مؤتمر في المرحلة الخامسة.',all:'الكل',news:n=>n+' أبحاث حديثة.',open:'فتح',keySaved:'تم حفظ المفتاح',dark:'داكن',light:'فاتح'}};
+let lang=ST.get('lang','en'),theme=ST.get('theme','dark'),follows=ST.get('follows',['cardiology','oncology','neurology']),saved=ST.get('saved',[]),q='',open=null,picking=false,exp=false,setOn=false,ft='all',copied=false,keyMsg=false;
+const t=k=>L[lang][k];let li=1;saved=saved.map(String);let sp=ST.get('savedp',{});const getP=id=>P.find(p=>String(p.id)===String(id))||sp[id];const isS=p=>saved.includes(String(p.id));
+const route=()=>location.hash.slice(1)||'home';
+const sn=id=>SP.find(s=>s[0]===id)[li];
+const fd=d=>{const x=new Date();x.setDate(x.getDate()-d);return new Intl.DateTimeFormat(lang==='ar'?'ar-EG':'en-GB',{day:'numeric',month:'short'}).format(x)};
+const bm='<svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const ty=p=>TY[p.y][lang==='ar'?1:0];
+const lock='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>';
+const meta=(p,m)=>`<div class="meta"><span class="ty">${ty(p)}</span>${m==='s'||m==='c'?'':`<span>${sn(p.s)}</span>`}${p.o?`<span>${lock}${t('oa')}</span>`:''}<span>${fd(p.d)}</span></div>`;
+const row=(p,m)=>`<article class="row"><div>${meta(p,m)}<h3><button data-open="${p.id}">${esc(p.t)}</button></h3>${m==='c'?'':`<p class="sd">${esc(p.k[0]||'')}</p>`}</div><button class="sv ${isS(p)?'on':''}" data-save="${p.id}" aria-label="${isS(p)?t('unsave'):t('save')}">${bm}</button></article>`;
+const byNew=a=>[...a].sort((x,y)=>x.d-y.d||String(x.id).localeCompare(String(y.id)));
+function home(){
+ const all=byNew(P),lead=all[0],rest=all.slice(1,6);
+ const rail=`<aside class="rail"><div class="sec"><h2>${t('yours')}</h2></div>${follows.map(id=>`<a class="rh" href="#${id}">${sn(id)}</a>${byNew(P.filter(p=>p.ss.includes(id))).slice(0,2).map(p=>row(p,'c')).join('')}`).join('')}<button class="lnk" data-pick>${picking?t('done'):t('choose')}</button>${picking?`<div class="fl">${SP.map(s=>`<button class="btn ${follows.includes(s[0])?'on':''}" data-follow="${s[0]}">${s[li]}</button>`).join('')}</div>`:''}</aside>`;
+ return `<div class="grid"><section><div class="sec"><h2>${t('today')}</h2></div><article class="lead">${meta(lead)}<h1><button data-open="${lead.id}">${esc(lead.t)}</button></h1><p class="sd">${esc(lead.a)}</p><ul>${lead.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></article><div class="sec"><h2>${t('top')}</h2></div>${rest.map(p=>row(p)).join('')}</section>${rail}</div>`}
+function list(ps,m){return ps.length?byNew(ps).map(p=>row(p,m)).join(''):`<div class="empty">${t('noRes')}</div>`}
+function spec(id){
+ const ps=P.filter(p=>p.ss.includes(id)),fl=ps.filter(p=>ft==='all'||p.y===ft);
+ return `<div class="grid"><section><h1>${sn(id)}</h1><p class="sd" style="margin:0">${t('news')(ps.length)}</p><div class="fl">${['all',...Object.keys(TY)].map(k=>`<button class="btn ${ft===k?'on':''}" data-ft="${k}">${k==='all'?t('all'):TY[k][lang==='ar'?1:0]}</button>`).join('')}</div>${list(fl,'s')}</section><aside class="rail"><div class="sec"><h2>${t('meet')}</h2></div>${(MT[id]||[]).map(m=>`<div class="mt">${m}</div>`).join('')}<p class="mu small">${t('meetNote')}</p></aside></div>`}
+function meet(){return `<h1>${t('meet')}</h1><p class="sd">${t('meetNote')}</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 40px;margin-top:24px">`+SP.map(s=>`<div><a class="rh" href="#${s[0]}">${s[li]}</a>${(MT[s[0]]||[]).map(m=>`<div class="mt">${m}</div>`).join('')}</div>`).join('')+`</div>`}
+function main(){
+ if(q){const n=q.toLowerCase();return `<h1>“${esc(q)}”</h1>`+list(P.filter(p=>(p.t+p.a+p.k.join(' ')+sn(p.s)).toLowerCase().includes(n)))}
+ const r=route();
+ if(r==='saved')return `<h1>${t('saved')}</h1>`+(saved.length?list(saved.map(getP).filter(Boolean)):`<div class="empty">${t('noSaved')}</div>`);
+ if(r==='meetings')return meet();
+ if(SP.some(s=>s[0]===r))return spec(r);
+ return home()}
+function drawer(){
+ const p=open&&getP(open);$('#dr').classList.toggle('on',!!p);
+ if(!p){$('#dr').innerHTML='';return}
+ const pr=`Explain this paper to a medical student who has not specialised in ${SP.find(s=>s[0]===p.s)[1]}. Cover the background, what was done, the main findings and why they matter. Define any specialised terms.\n\nTitle: ${p.t}\nAbstract: ${p.a}`;
+ $('#dr').innerHTML=`<div style="display:flex;justify-content:space-between"><div class="rm"><span class="tag">${sn(p.s)}</span><span class="tag">${TY[p.y][lang==='ar'?1:0]}</span></div><button class="btn" data-close>${t('close')}</button></div><h2>${esc(p.t)}</h2><div class="rm"><span>${esc(p.j||J)}</span><span>${fd(p.d)}</span></div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn p" data-save="${p.id}">${isS(p)?t('unsave'):t('save')}</button><button class="btn" data-explain>${t('explain')}</button></div>${exp?`<h4>${t('explain')}</h4><pre>${esc(pr)}</pre><button class="btn" data-copy>${copied?t('copied'):t('copy')}</button>`:''}<h4>${t('kp')}</h4><ul>${p.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul><h4>${t('abs')}</h4><p style="margin:0">${esc(p.a)}</p>${/^https:\/\//.test(p.url||'')?`<p style="margin:14px 0 0"><a class="lnk" href="${esc(p.url)}" target="_blank" rel="noopener">${t('source')}</a></p>`:''}<div class="viewer"><div class="bar">${t('viewer')}</div><div class="pg">${t('viewerNote')}</div></div>`;
+ $('#dr').dataset.prompt=pr}
+function settings(){
+ $('#set').classList.toggle('on',setOn);$('#scrim').classList.toggle('on',setOn||!!open);
+ if(!setOn){$('#set').innerHTML='';return}
+ $('#set').innerHTML=`<h2 style="margin-top:0">${t('settings')}</h2><h4>${t('lang')}</h4><div class="fl" style="margin-top:0"><button class="btn ${lang==='en'?'on':''}" data-lang="en">English</button><button class="btn ${lang==='ar'?'on':''}" data-lang="ar">العربية</button></div><h4>${t('theme')}</h4><div class="fl" style="margin-top:0"><button class="btn ${theme==='dark'?'on':''}" data-th="dark">${t('dark')}</button><button class="btn ${theme==='light'?'on':''}" data-th="light">${t('light')}</button></div><h4>${t('key')}</h4><input id="key" type="password" autocomplete="off" value="${esc(ST.get('key',''))}"><div class="mu" style="font-size:13px">${t('keyNote')}</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn p" data-key>${keyMsg?t('keySaved'):t('saveKey')}</button><button class="btn" data-keyclear>${t('clear')}</button><button class="btn" data-close style="margin-inline-start:auto">${t('close')}</button></div>`}
+function render(){
+ li=lang==='ar'?2:1;
+ const r=route(),h=document.documentElement;
+ h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';h.dataset.theme=theme;
+ $('#q').placeholder=t('search');$('#bset').textContent=t('settings');$('#tag').textContent=t('tag');$('#notice').textContent=live?t('upd')+' '+(updated||'').slice(0,10):t('sample');
+ const on=id=>r===id&&!q?'on':'';
+ $('#nav').innerHTML=[['home',t('home')],['saved',t('saved')+(saved.length?' ('+saved.length+')':'')],['meetings',t('meet')]].map(i=>`<a href="#${i[0]}" class="${on(i[0])}">${i[1]}</a>`).join('')+'<i></i>'+SP.map(s=>`<a href="#${s[0]}" class="${on(s[0])}">${s[li]}</a>`).join('');
+ $('#foot').innerHTML=`<b>VadeMed</b><p>${t('foot')}</p>`;
+ $('#main').innerHTML=main();drawer();settings()}
+document.addEventListener('click',e=>{
+ const g=a=>e.target.closest('['+a+']');let x;
+ if(x=g('data-save')){const id=x.dataset.save;if(saved.includes(id)){saved=saved.filter(i=>i!==id);delete sp[id]}else{saved=[...saved,id];sp[id]=getP(id)}ST.set('saved',saved);ST.set('savedp',sp)}
+ else if(x=g('data-open')){open=x.dataset.open;exp=false;copied=false}
+ else if(x=g('data-follow')){const id=x.dataset.follow;follows=follows.includes(id)?follows.filter(i=>i!==id):[...follows,id];ST.set('follows',follows)}
+ else if(g('data-pick'))picking=!picking;
+ else if(x=g('data-ft'))ft=x.dataset.ft;
+ else if(g('data-explain'))exp=!exp;
+ else if(g('data-copy')){try{navigator.clipboard.writeText($('#dr').dataset.prompt)}catch(err){}copied=true}
+ else if(x=g('data-lang')){lang=x.dataset.lang;ST.set('lang',lang)}
+ else if(x=g('data-th')){theme=x.dataset.th;ST.set('theme',theme)}
+ else if(g('data-key')){ST.set('key',$('#key').value.trim());keyMsg=true}
+ else if(g('data-keyclear')){ST.set('key','');keyMsg=false}
+ else if(g('data-close')){open=null;setOn=false}
+ else if(e.target.id==='bset')setOn=true;
+ else return;
+ render()});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();render()});
+addEventListener('hashchange',()=>{ft='all';q='';$('#q').value='';render();scrollTo(0,0)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(open||setOn)){open=null;setOn=false;render()}});
+render();
+fetch('data/papers.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(j&&j.papers&&j.papers.length){P=j.papers.map(norm);live=true;updated=j.updated||'';render()}}).catch(()=>{});
+</script>
+</body>
+</html>
