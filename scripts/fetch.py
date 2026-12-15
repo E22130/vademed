@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """VadeMed daily pipeline: PubMed + medRxiv -> data/papers.json (standard library only)."""
-import datetime as dt, email.utils, hashlib, html, json, os, re, sys, time
+import datetime as dt, email.utils, hashlib, html, json, math, os, re, sys, time
 import urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from topics import TOPICS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.environ.get("VADEMED_OUT") or os.path.join(ROOT, "data", "papers.json")
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
@@ -146,9 +148,18 @@ def parse_pubmed(xml_bytes):
         except Exception:
             date = dt.date.today().isoformat()
         abstract = " ".join((l.capitalize() + ": " if l else "") + t for l, t in secs)
+        au = []
+        for x in a.findall("AuthorList/Author"):
+            ln, ini = x.findtext("LastName"), x.findtext("Initials")
+            if ln: au.append(ln + (" " + ini if ini else ""))
+            elif x.findtext("CollectiveName"): au.append(x.findtext("CollectiveName"))
         out.append({"id": "pm" + pmid, "pmid": pmid, "t": title, "j": a.findtext("Journal/Title") or "",
                     "date": date, "y": y, "o": bool(ids.get("pmc")), "k": key_points(secs),
                     "a": clip(abstract, 1500), "doi": ids.get("doi", ""), "pmc": ids.get("pmc", ""),
+                    "au": au[:6], "nau": len(au), "ja": a.findtext("Journal/ISOAbbreviation") or "",
+                    "vol": a.findtext("Journal/JournalIssue/Volume") or "", "iss": a.findtext("Journal/JournalIssue/Issue") or "",
+                    "pg": a.findtext("Pagination/MedlinePgn") or a.findtext("ELocationID") or "",
+                    "yr": a.findtext("Journal/JournalIssue/PubDate/Year") or date[:4],
                     "url": "https://pubmed.ncbi.nlm.nih.gov/%s/" % pmid})
     return out
 
@@ -156,7 +167,7 @@ def parse_pubmed(xml_bytes):
 def pubmed():
     wanted = {}
     for sid, (mesh, kws) in SPEC.items():
-        topic = " OR ".join(['"%s"[MeSH Major Topic]' % m for m in mesh] + ['"%s"[tiab]' % k for k in kws])
+        topic = " OR ".join(['"%s"[MeSH Major Topic]' % m for m in mesh] + ['"%s"[ti]' % k for k in kws])
         for term, n in ((f"(({topic}) AND {HIGH} AND hasabstract)", N_HIGH),
                         (f'(({topic}) AND "Review"[pt] AND hasabstract) NOT {HIGH}', N_REVIEW)):
             for pid in search(term, n):
@@ -174,6 +185,15 @@ def pubmed():
                 print("bad XML", e, file=sys.stderr)
         time.sleep(DELAY)
     return found
+
+
+def _mx_authors(s):
+    out = []
+    for x in (s or "").split(";"):
+        ln, _, ini = x.strip().partition(",")
+        ini = re.sub(r"[^A-Za-z]", "", ini)
+        if ln.strip(): out.append(ln.strip() + (" " + ini if ini else ""))
+    return out
 
 
 def medrxiv():
@@ -201,6 +221,7 @@ def medrxiv():
             "id": "mx" + hashlib.md5(doi.encode()).hexdigest()[:10], "t": clip(r.get("title", ""), 300), "j": "medRxiv (preprint)",
             "date": r.get("date", dt.date.today().isoformat()), "y": "pre", "o": True,
             "k": key_points([(None, abstract)]), "a": clip(abstract, 1500), "doi": doi, "ss": [sid],
+            "au": _mx_authors(r.get("authors", ""))[:6], "nau": len(_mx_authors(r.get("authors", ""))), "ja": "medRxiv", "yr": (r.get("date") or "")[:4],
             "url": "https://doi.org/" + doi, "pdf": f"https://www.medrxiv.org/content/{doi}v{ver}.full.pdf"}
     return found
 
@@ -307,6 +328,94 @@ def fetch_news():
     return kept
 
 
+# ---- research gap finder: counts papers per topic and study design, then flags thin areas ----
+REGION = os.environ.get("GAP_REGION", "Egypt")   # country the "local data" ideas are about
+GAPS_DAYS = 7          # gap data is recomputed about once a week
+MENA = ["Egypt", "Saudi Arabia", "Jordan", "Iraq", "Iran", "Lebanon", "Morocco", "Tunisia", "Algeria", "United Arab Emirates", "Qatar", "Kuwait", "Oman", "Turkey"]
+DESIGN = {"local": "Cross-sectional study or retrospective chart review", "scope": "Scoping review (narrative synthesis)",
+          "sr": "Systematic review, with or without meta-analysis", "obs": "Prospective cohort or case-control study",
+          "trial": "Randomized controlled trial"}
+
+
+def count(term):
+    for attempt in range(3):
+        raw = get(EUTILS + "esearch.fcgi", {**base(), "db": "pubmed", "term": term, "retmode": "json", "retmax": 0})
+        try:
+            return int(json.loads(raw)["esearchresult"]["count"])
+        except Exception:                      # includes PubMed's polite "rate limit exceeded" reply
+            time.sleep(2 * (attempt + 1))
+    return None
+
+
+def topic_counts(topic):
+    y = dt.date.today().year
+    b = '("%s"[tiab]) AND %d:%d[dp]' % (topic, y - 4, y)
+    qs = {"tot": b,
+          "rct": b + ' AND "Randomized Controlled Trial"[pt]',
+          "sr": b + ' AND ("Meta-Analysis"[pt] OR "Systematic Review"[pt])',
+          "obs": b + ' AND ("Cohort Studies"[MeSH Terms] OR "Case-Control Studies"[MeSH Terms] OR "Cross-Sectional Studies"[MeSH Terms])',
+          "eg": b + ' AND "%s"[ad]' % REGION,
+          "me": b + " AND (" + " OR ".join("%s[ad]" % c for c in MENA) + ")"}
+    out = {}
+    for k, q in qs.items():
+        out[k] = count(q); time.sleep(DELAY)
+        if out[k] is None: return None, b
+    return out, b
+
+
+def make_gaps(sid, topic, c, b):
+    tot = c["tot"]
+    if tot < 150: return []                    # too little research to call anything a gap
+    T = topic[0].upper() + topic[1:]
+    out = []
+    def add(kind, diff, title, why, score, q):
+        out.append({"id": hashlib.md5((sid + topic + kind).encode()).hexdigest()[:8], "s": sid, "tp": topic, "k": kind, "d": diff,
+                    "t": title, "w": why, "n": c, "sc": round(score, 2), "q": q})
+    L = math.log10(tot)
+    share = c["eg"] / tot
+    if share < 0.01:
+        add("local", "easy", "%s: prevalence, risk factors and outcomes in %s (hospital-based study)" % (T, REGION),
+            "%d papers from institutions in %s in the last 5 years, against %s worldwide (%.2f%%)." % (c["eg"], REGION, format(tot, ","), share * 100),
+            L * (1 - min(1, share * 50)), b + ' AND "%s"[ad]' % REGION)
+    r = c["sr"] / tot
+    if r < 0.03:
+        why = "%s papers in the last 5 years but only %d systematic reviews or meta-analyses." % (format(tot, ","), c["sr"])
+        add("scope", "easy", "%s: a scoping review of recent evidence" % T, why, L * (1 - r / 0.03) * 0.9,
+            b + ' AND ("Meta-Analysis"[pt] OR "Systematic Review"[pt])')
+        add("sr", "medium", "%s: a systematic review and meta-analysis" % T, why, L * (1 - r / 0.03),
+            b + ' AND ("Meta-Analysis"[pt] OR "Systematic Review"[pt])')
+    o = c["obs"] / tot
+    if o < 0.12:
+        add("obs", "medium", "%s: a prospective cohort or case-control study" % T,
+            "Only %d cohort, case-control or cross-sectional studies among %s papers in the last 5 years." % (c["obs"], format(tot, ",")),
+            L * (1 - o / 0.12), b + ' AND ("Cohort Studies"[MeSH Terms] OR "Case-Control Studies"[MeSH Terms] OR "Cross-Sectional Studies"[MeSH Terms])')
+    if c["rct"] <= 3 and tot >= 300:
+        add("trial", "hard", "%s: a randomized controlled trial" % T,
+            "%d randomized trials among %s papers in the last 5 years." % (c["rct"], format(tot, ",")), L * 0.8,
+            b + ' AND "Randomized Controlled Trial"[pt]')
+    return out
+
+
+def build_gaps():
+    allg = []
+    for sid, topics in TOPICS.items():
+        found = []
+        for topic in topics:
+            c, b = topic_counts(topic)
+            if c: found += make_gaps(sid, topic, c, b)
+        found.sort(key=lambda g: g["sc"], reverse=True)
+        allg += found[:14]                     # keep the 14 strongest suggestions per specialty
+        print("gaps", sid, len(found))
+    return allg
+
+
+def _stale(stamp, days):
+    try:
+        return (dt.datetime.now(dt.timezone.utc) - dt.datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).days >= days
+    except Exception:
+        return True
+
+
 def main():
     found = {}
     for name, fn in (("PubMed", pubmed), ("medRxiv", medrxiv)):
@@ -323,13 +432,24 @@ def main():
     old.update(found)
     cut = (dt.date.today() - dt.timedelta(days=KEEP_DAYS)).isoformat()
     papers = sorted((p for p in old.values() if p["date"] >= cut and p.get("ss")), key=lambda p: p["date"], reverse=True)
-    for p in papers: p["s"] = p["ss"][0]
+    for p in papers:
+        low = p["t"].lower()
+        hit = [x for x in p["ss"] if x in SPEC and any(k.lower() in low for k in SPEC[x][1])]
+        p["ss"] = hit + [x for x in p["ss"] if x not in hit]
+        p["s"] = p["ss"][0]
     news = []
     try:
         news = fetch_news()
     except Exception as e:
         print("news failed:", e, file=sys.stderr)
     news = news or oldj.get("news", [])
+    gaps, gaps_at = oldj.get("gaps", []), oldj.get("gapsUpdated", "")
+    if os.environ.get("SKIP_GAPS") != "1" and (_stale(gaps_at, GAPS_DAYS) or not gaps):
+        try:
+            g = build_gaps()
+            if g: gaps, gaps_at = g, dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        except Exception as e:
+            print("gap finder failed:", e, file=sys.stderr)
     if not found and not news:
         sys.exit("Nothing fetched from any source; keeping the previous data.")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -337,7 +457,7 @@ def main():
         json.dump({"spec": {k: {"mesh": v[0], "kw": v[1]} for k, v in SPEC.items()}, "high": HIGH}, f, ensure_ascii=False)
     with open(OUT, "w", encoding="utf8") as f:
         json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "count": len(papers),
-                   "papers": papers, "news": news}, f, ensure_ascii=False, separators=(",", ":"))
+                   "papers": papers, "news": news, "gaps": gaps, "gapsUpdated": gaps_at}, f, ensure_ascii=False, separators=(",", ":"))
     print("Saved", len(papers), "papers and", len(news), "news items")
 
 
