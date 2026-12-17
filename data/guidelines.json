@@ -1,0 +1,312 @@
+{
+ "checked": "2026-12-16",
+ "note": "Hand-checked against the societies’ own pages and news releases. Dates and details can change, so confirm on the society website before planning.",
+ "meetings": [
+  {
+   "s": [
+    "cardiology"
+   ],
+   "n": "ESC Congress 2026",
+   "o": "European Society of Cardiology",
+   "start": "2026-08-28",
+   "end": "2026-08-31",
+   "w": "Munich, Germany",
+   "url": "https://www.escardio.org/events/congresses/esc-congress/",
+   "note": "Released three new ESC guidelines (heart failure, cardiac rehabilitation, cardiovascular disease and CKD) and the Fifth Universal Definition of Myocardial Infarction."
+  },
+  {
+   "s": [
+    "cardiology"
+   ],
+   "n": "ACC.27 Together With WCC",
+   "o": "American College of Cardiology and World Heart Federation",
+   "start": "2027-04-10",
+   "end": "2027-04-12",
+   "w": "Houston, USA",
+   "url": "https://accscientificsession.acc.org/"
+  },
+  {
+   "s": [
+    "cardiology"
+   ],
+   "n": "ESC Congress 2027",
+   "o": "European Society of Cardiology",
+   "start": "2027-08-27",
+   "end": "2027-08-30",
+   "w": "Milan, Italy",
+   "url": "https://www.escardio.org/events/congresses/esc-congress/future-destinations/"
+  },
+  {
+   "s": [
+    "cardiology"
+   ],
+   "n": "AHA Scientific Sessions 2027",
+   "o": "American Heart Association",
+   "start": "2027-11-05",
+   "end": "2027-11-08",
+   "w": "Boston, USA",
+   "url": "https://exhibitatsessions.org/scientific-sessions/future-meetings/"
+  },
+  {
+   "s": [
+    "oncology"
+   ],
+   "n": "AACR Annual Meeting 2027",
+   "o": "American Association for Cancer Research",
+   "start": "2027-04-02",
+   "end": "2027-04-07",
+   "w": "Orlando, USA",
+   "url": "https://www.aacr.org/meeting/aacr-annual-meeting-2027/",
+   "note": "Mainly basic and translational cancer research."
+  },
+  {
+   "s": [
+    "oncology"
+   ],
+   "n": "ASCO Annual Meeting 2027",
+   "o": "American Society of Clinical Oncology",
+   "start": "2027-06-04",
+   "end": "2027-06-08",
+   "w": "Chicago, USA",
+   "url": "https://www.asco.org/annual-meeting",
+   "note": "The main meeting for clinical cancer research."
+  },
+  {
+   "s": [
+    "oncology",
+    "pulmonology"
+   ],
+   "n": "World Conference on Lung Cancer 2027",
+   "o": "IASLC",
+   "start": "2027-09-11",
+   "end": "2027-09-14",
+   "w": "Denver, USA",
+   "url": "https://www.iaslc.org/meetings-webinars/2027-world-conference-lung-cancer"
+  },
+  {
+   "s": [
+    "oncology"
+   ],
+   "n": "ESMO Congress 2027",
+   "o": "European Society for Medical Oncology",
+   "start": "2027-09-17",
+   "end": "2027-09-21",
+   "w": "Barcelona, Spain",
+   "url": "https://www.esmo.org/meeting-calendar/esmo-congress-2027"
+  },
+  {
+   "s": [
+    "hematology"
+   ],
+   "n": "EHA 2027 Congress",
+   "o": "European Hematology Association",
+   "start": "2027-06-10",
+   "end": "2027-06-13",
+   "w": "Barcelona, Spain",
+   "url": "https://ehaweb.org/connect-network/eha2027-congress"
+  },
+  {
+   "s": [
+    "neurology"
+   ],
+   "n": "AAN Annual Meeting 2027",
+   "o": "American Academy of Neurology",
+   "start": "2027-05-01",
+   "end": "2027-05-05",
+   "w": "Washington, DC, USA",
+   "url": "https://www.aan.com/events/annual-meeting"
+  },
+  {
+   "s": [
+    "infectious"
+   ],
+   "n": "ESCMID Global 2027",
+   "o": "European Society of Clinical Microbiology and Infectious Diseases",
+   "start": "2027-04-09",
+   "end": "2027-04-13",
+   "w": "Stockholm, Sweden"
+  },
+  {
+   "s": [
+    "endocrinology"
+   ],
+   "n": "ADA 87th Scientific Sessions",
+   "o": "American Diabetes Association",
+   "start": "2027-06-18",
+   "end": "2027-06-21",
+   "w": "Washington, DC, USA",
+   "url": "https://professional.diabetes.org/scientific-sessions"
+  },
+  {
+   "s": [
+    "endocrinology"
+   ],
+   "n": "EASD Annual Meeting 2027",
+   "o": "European Association for the Study of Diabetes",
+   "start": "2027-09-20",
+   "end": "2027-09-24",
+   "w": "Budapest, Hungary",
+   "url": "https://www.easd.org/annual-meeting/easd-2027/"
+  },
+  {
+   "s": [
+    "gastro"
+   ],
+   "n": "EASL Congress 2027",
+   "o": "European Association for the Study of the Liver",
+   "start": "2027-06-16",
+   "end": "2027-06-19",
+   "w": "London, UK",
+   "url": "https://easl.eu/event/easl-congress-2027/",
+   "note": "Europe's main liver (hepatology) meeting."
+  },
+  {
+   "s": [
+    "dermatology"
+   ],
+   "n": "EADV Congress 2027",
+   "o": "European Academy of Dermatology and Venereology",
+   "start": "2027-09-22",
+   "end": "2027-09-25",
+   "w": "Amsterdam, Netherlands",
+   "url": "https://eadv.org/events/"
+  },
+  {
+   "s": [
+    "radiology"
+   ],
+   "n": "RSNA 2026 Annual Meeting",
+   "o": "Radiological Society of North America",
+   "start": "2026-11-29",
+   "end": "2026-12-03",
+   "w": "Chicago, USA"
+  }
+ ],
+ "guidelines": [
+  {
+   "s": [
+    "cardiology"
+   ],
+   "t": "2026 ESC Guidelines for the management of heart failure",
+   "o": "European Society of Cardiology",
+   "d": "2026-08-28",
+   "chg": [
+    "Drops the “mildly reduced ejection fraction” category (LVEF 41–49%). Heart failure is now described as two phenotypes: reduced or preserved ejection fraction.",
+    "Uses a staging approach that follows the whole course, from people at risk to advanced disease, and stresses prevention and starting treatment early.",
+    "Replaces the term “acute” heart failure with “decompensated” heart failure and sets new therapy categories meant to stay relevant as treatments change.",
+    "Therapy recommendations were updated to reflect new trial evidence. A patient version is available."
+   ],
+   "url": "https://www.escardio.org/news/press/press-releases/major-changes-made-to-the-esc-guidelines-on-heart-failure/",
+   "src": "ESC press release"
+  },
+  {
+   "s": [
+    "cardiology"
+   ],
+   "t": "2026 ESC Guidelines on Cardiac Rehabilitation",
+   "o": "European Society of Cardiology",
+   "d": "2026-08",
+   "chg": [
+    "The first ESC guidelines dedicated to cardiac rehabilitation.",
+    "Stress the wide benefits of rehabilitation programs: quality of life, fitness, confidence and mental well-being, with a lower risk of future complications."
+   ],
+   "url": "https://www.acc.org/latest-in-cardiology/articles/2026/08/29/08/48/mon-guidelines-esc-2026",
+   "src": "ACC summary of ESC Congress 2026"
+  },
+  {
+   "s": [
+    "cardiology",
+    "nephrology"
+   ],
+   "t": "2026 ESC Guidelines for the management of cardiovascular disease and chronic kidney disease",
+   "o": "European Society of Cardiology",
+   "d": "2026-08",
+   "chg": [
+    "The first ESC guidelines dedicated to the heart and kidneys together.",
+    "Recommend that every patient with heart disease is assessed for kidney disease.",
+    "Take a cross-specialty approach that links how the organ systems affect each other."
+   ],
+   "url": "https://www.escardio.org/news/press/press-releases/new-esc-guidelines-recommend-all-patients-with-heart-disease-are-tested-for-kidney-disease/",
+   "src": "ESC press release"
+  },
+  {
+   "s": [
+    "cardiology"
+   ],
+   "t": "Fifth Universal Definition of Myocardial Infarction",
+   "o": "ESC, ACC, AHA and World Heart Federation",
+   "d": "2026-08",
+   "chg": [
+    "An updated international definition used to diagnose myocardial infarction, released at ESC Congress 2026.",
+    "Read the full document for the exact criteria changes."
+   ],
+   "url": "https://www.acc.org/Latest-in-Cardiology/Articles/2026/10/01/01/Feature-ESC-Congress-2026",
+   "src": "ACC feature on ESC Congress 2026"
+  },
+  {
+   "s": [
+    "cardiology",
+    "endocrinology"
+   ],
+   "t": "2026 ACC/AHA multisociety guideline on the management of dyslipidemia",
+   "o": "ACC, AHA and nine other societies",
+   "d": "2026-03-13",
+   "chg": [
+    "Replaces the 2018 cholesterol guideline.",
+    "Uses the PREVENT risk equations instead of the pooled cohort equations for adults aged 30–79 without cardiovascular disease.",
+    "Brings back specific LDL-C and non-HDL-C treatment targets, such as under 55 mg/dL for very-high-risk patients, instead of only choosing a statin intensity.",
+    "Recommends measuring lipoprotein(a) at least once in every adult, and uses apoB and coronary calcium testing more widely.",
+    "Pushes earlier lifestyle action (Life’s Essential 8), counts reproductive risk factors, and includes children when assessing familial risk."
+   ],
+   "url": "https://www.acc.org/About-ACC/Press-Releases/2026/03/13/18/01/ACCAHA-Issue-Updated-Guideline-For-Managing-Lipids-Cholesterol",
+   "src": "ACC and AHA press release"
+  },
+  {
+   "s": [
+    "endocrinology"
+   ],
+   "t": "ADA Standards of Care in Diabetes—2026",
+   "o": "American Diabetes Association",
+   "d": "2025-12-08",
+   "chg": [
+    "Widens who should use continuous glucose monitoring, including from diagnosis for people on insulin.",
+    "Treats automated insulin delivery as the preferred option in type 1 diabetes and strengthens advice on insulin pumps in type 2 diabetes. C-peptide or antibody results are not required before starting a pump.",
+    "Favors drugs that also protect the heart, liver and kidneys in people with heart failure, fatty liver disease or chronic kidney disease.",
+    "Gives individualized guidance on obesity medications. The next edition (Standards of Care 2027) is due around mid-December 2026."
+   ],
+   "url": "https://diabetes.org/newsroom/press-releases/american-diabetes-association-releases-standards-care-diabetes-2026",
+   "src": "ADA press release"
+  },
+  {
+   "s": [
+    "pulmonology"
+   ],
+   "t": "GOLD 2027 report (COPD)",
+   "o": "Global Initiative for Chronic Obstructive Lung Disease",
+   "d": "2026-11",
+   "chg": [
+    "Adds a section with GINA on the global challenges shared by COPD and asthma.",
+    "Refines the definitions of early, mild, young-person and pre-COPD. “Early COPD” should not be used as a clinical label, and “mild COPD” only describes the degree of airflow limitation.",
+    "Revises the sections on CT scanning and on cardiovascular disease in COPD.",
+    "For GOLD group A, initial treatment changes from any bronchodilator to a long-acting antimuscarinic (LAMA)."
+   ],
+   "url": "https://goldcopd.org/wp-content/uploads/2026/11/KEY-CHANGES-GOLD-2027-13Nov2026.pdf",
+   "src": "GOLD key-changes summary"
+  },
+  {
+   "s": [
+    "pulmonology"
+   ],
+   "t": "GOLD 2026 report (COPD)",
+   "o": "Global Initiative for Chronic Obstructive Lung Disease",
+   "d": "2025-11-10",
+   "chg": [
+    "Patients with a single moderate or severe exacerbation in the past year now fall in group E.",
+    "Updated vaccination advice, including influenza and RSV.",
+    "New comorbidity sections: asthma, pulmonary tuberculosis, obesity, fatty liver and kidney failure."
+   ],
+   "url": "https://goldcopd.org/wp-content/uploads/2025/11/KEY-CHANGES-GOLD-2026-10Nov2025.pdf",
+   "src": "GOLD key-changes summary"
+  }
+ ]
+}
