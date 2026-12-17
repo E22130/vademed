@@ -62,3 +62,10 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 - AI text is written from abstracts only and can be wrong. The app says so under every answer.
 - `data/guidelines.json` now includes the ADA Standards of Care 2027 (checked 17 Dec 2026).
 
+## Version 0.7.1
+- **Faster reader:** the full text (or PDF) starts loading as soon as you open a paper's panel, and recently opened papers are kept in memory.
+- **Find free full text:** for papers with no free copy in the app, this button asks Europe PMC and OpenAlex for a legal free copy (author manuscripts, repository copies). Results are remembered in your browser.
+- **Guidelines in the reader:** a guideline entry in `data/guidelines.json` can have `pmc`, `doi` or `pdf` (and `rl` for the button label). It then gets a button that opens it in the reader. Only add a DOI you have checked.
+- **Specialties menu:** with the menu open, type the first letters of a specialty. It is selected as soon as the letters match only one.
+- **Models:** `data/models.json` holds the suggested light model for each provider and the date it was checked. Settings > AI helper also has "Find current light models with my key", which asks the provider itself.
+
