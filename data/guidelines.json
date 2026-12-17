@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "note": "Hand-checked against the societies’ own pages and news releases. Dates and details can change, so confirm on the society website before planning.",
  "meetings": [
   {
@@ -272,7 +272,7 @@
     "Widens who should use continuous glucose monitoring, including from diagnosis for people on insulin.",
     "Treats automated insulin delivery as the preferred option in type 1 diabetes and strengthens advice on insulin pumps in type 2 diabetes. C-peptide or antibody results are not required before starting a pump.",
     "Favors drugs that also protect the heart, liver and kidneys in people with heart failure, fatty liver disease or chronic kidney disease.",
-    "Gives individualized guidance on obesity medications. The next edition (Standards of Care 2027) is due around mid-December 2026."
+    "Gives individualized guidance on obesity medications."
    ],
    "url": "https://diabetes.org/newsroom/press-releases/american-diabetes-association-releases-standards-care-diabetes-2026",
    "src": "ADA press release"
@@ -307,6 +307,25 @@
    ],
    "url": "https://goldcopd.org/wp-content/uploads/2025/11/KEY-CHANGES-GOLD-2026-10Nov2025.pdf",
    "src": "GOLD key-changes summary"
+  },
+  {
+   "s": [
+    "endocrinology"
+   ],
+   "t": "ADA Standards of Care in Diabetes—2027",
+   "o": "American Diabetes Association",
+   "d": "2026-12-14",
+   "chg": [
+    "Continuous glucose monitoring can be considered from diagnosis, and its use widens depending on the person’s glucose-lowering treatment. A CGM-derived glucose management indicator can stand in for A1C when A1C is unavailable or unreliable.",
+    "Automated insulin delivery guidance now covers type 1 diabetes, selected people with type 2 diabetes, and pregnancy, where CGM can also continue.",
+    "Cardiovascular and lipid advice uses the PREVENT risk equations, lipoprotein(a) and apolipoprotein B, with individualized lipid-lowering treatment.",
+    "Kidney disease: earlier SGLT2 inhibitor use, and access to CGM and automated insulin delivery for people with CKD, including those on dialysis.",
+    "Obesity: an initial weight-loss goal of 5–7%, and a preference for GLP-1 receptor agonist-based drugs for their heart, kidney and metabolic benefits.",
+    "New and expanded MASH guidance covering fibrosis risk assessment, resmetirom treatment and monitoring the response.",
+    "Also: malnutrition-related diabetes is recognized as a distinct type, once-weekly insulins are included as an option, and psychosocial screening is wider (anxiety, depression, sleep, fear of hypoglycemia, disordered eating)."
+   ],
+   "url": "https://diabetes.org/newsroom/press-releases/american-diabetes-association-releases-standards-care-diabetes-2027",
+   "src": "ADA press release"
   }
  ]
 }
