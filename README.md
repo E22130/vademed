@@ -20,3 +20,45 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 - Summaries are picked from each abstract's method, result and conclusion sentences. They are not written by AI.
 - Abstracts belong to their publishers. VadeMed shows them for education and links to the source.
 - Papers stay for 21 days, then drop off. Saved papers are kept in your own browser and never expire.
+
+## News, the update button and the top story
+- The home page's **Top story** is the biggest medicine news, not the newest paper. Every daily run reads headlines from WHO, FDA, STAT, MedPage Today, BBC Health, NPR Health, ScienceDaily and Medical Xpress. A story scores higher when it comes from an authoritative source, when several outlets report it (shown as "Reported by N outlets") and when it is recent. This is an automatic guess, not an editor's judgement.
+- **Choose the top story yourself:** create a file `data/pinned.json` in the repository containing
+  `{"title": "Headline", "url": "https://...", "summary": "One or two sentences", "source": "Where it is from"}`
+  and it replaces the automatic pick until you delete the file.
+- Feeds the pipeline cannot read are skipped and listed in the Actions log ("feed failed"). The feed list is `FEEDS` in `scripts/fetch.py`.
+- **Update button (top bar):** shows the exact time of the last update. Pressing it reloads the latest published data and then asks PubMed directly for papers newer than that. This does not change the daily schedule. News headlines only refresh on the daily run, because news sites do not allow browsers to read their feeds.
+- The daily run is at about 03:17 UTC. GitHub may start it a few minutes late.
+- 25 specialties are covered. Geriatrics, hematology, rheumatology, urology, ENT, anesthesiology and allergy & immunology were added; their pages fill after the next run.
+
+## Version 0.4 (stages 3c and 4)
+- **Brand:** the logo is the open-book mark (`vademed-logo.svg`) and the default accent matches it: VadeMed teal `#0E7C91`. Change the accent in Settings > Appearance; the logo keeps its own colour. The browser-tab icon is built into `index.html`, so no extra file is needed.
+- **Settings:** theme (dark, light, auto), accent colours, interface size, spacing, page width, language, reader night mode, followed specialties, hide preprints, citation style, export/import, data tools, about page.
+- **Reader:** "Read paper" in a paper's panel opens the full text (from Europe PMC, open-access papers only) with an outline, find-in-paper, text size and night mode, or a PDF view. Papers without free full text show the abstract and a source link.
+- **Citations:** Vancouver, APA or BibTeX from the paper panel and the saved list. Papers fetched before this update lack author data until they are refreshed by later runs.
+- **Tagging:** keywords now have to appear in the paper's title (or match its MeSH topic), which should reduce papers landing in the wrong specialty.
+
+## Version 0.5: research gap finder (stage 5)
+- **Research gaps** page: ideas for undergraduate projects, ranked Easy, Medium or Hard. Easy and medium show by default. Each idea has a suggested design, PubMed counts, a "Verify on PubMed" link, up to three starter papers from the app, and buttons to copy an outline or an AI prompt. You can save ideas.
+- **Signals in recent papers**: sentences from recent abstracts that mention limited evidence or ask for more research, labelled by how hard follow-up work would be.
+- **How the ideas are made (no AI):** once a week the update counts PubMed papers per topic over the last 5 years, split by study type (all, randomized trials, reviews and meta-analyses, cohort / case-control / cross-sectional, papers from your country, papers from the Middle East and North Africa). A topic with many papers but thin coverage in one of those becomes an idea.
+- **Your topics:** edit `scripts/topics.py` to add, remove or reword topics (keep them specific).
+- **Your country:** the "local data" ideas use the line `REGION = ...` in `scripts/fetch.py` (default Egypt).
+- The first run after this update takes about 10 minutes because it builds the gap data; later runs only rebuild it weekly.
+- These are automatic suggestions from counts, not expert judgement. Always search PubMed and ask a supervisor.
+
+## Version 0.6: meetings and guidelines (stage 6)
+- **Meetings and guidelines** page, plus a "Coming up" and "Guideline updates" panel on every specialty page.
+- The content lives in `data/guidelines.json`, which I checked by hand on 16 Dec 2026 against society pages and press releases. It is not updated automatically. To add or fix something, open the file in your repository, click the pencil icon, edit, and commit. Each meeting has `s` (specialty ids), `n` (name), `o` (organizer), `start`, `end` (YYYY-MM-DD), `w` (place) and optional `url` and `note`. Each guideline has `s`, `t` (title), `o`, `d` (YYYY-MM-DD or YYYY-MM), `chg` (a list of "what changed" bullets in your own words), `url` and `src`.
+- Right now the checked meeting dates cover cardiology, oncology, hematology, neurology, infectious disease, endocrinology, gastroenterology (liver), dermatology and radiology. Guideline summaries cover cardiology, endocrinology, nephrology (one) and pulmonology. Other specialties still show meeting names without dates.
+- Guideline papers found daily in PubMed also appear on the page, clearly marked as not hand-checked.
+- When you update the site, upload `data/guidelines.json` into the existing `data` folder. Do not upload `data/papers.json`.
+
+## Version 0.7: AI helper (stage 7)
+- **Explain simply** (paper panel) and **This week in <specialty>** (top of each specialty page). Pick your level (early years, clinical years, intern/resident) and the explanation language (English, Arabic or the interface language).
+- **Free by default:** with no key, both buttons give a ready prompt to copy into Claude or ChatGPT. The weekly digest also lists the week's top papers with their key points.
+- **Optional key:** Settings > AI helper. Choose Claude, OpenAI or Gemini, paste a key, and the buttons write the answer inside the app. The key stays in your browser and goes only to the provider you chose. Use a key with a spending limit.
+- **Model names:** defaults are `claude-haiku-5-5`, `gpt-4o-mini` and `gemini-2.0-flash`. If a provider retires a name, type a current one into the Model box.
+- AI text is written from abstracts only and can be wrong. The app says so under every answer.
+- `data/guidelines.json` now includes the ADA Standards of Care 2027 (checked 17 Dec 2026).
+
