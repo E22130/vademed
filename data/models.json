@@ -1,0 +1,7 @@
+{
+ "checked": "2026-12-17",
+ "anthropic": "claude-haiku-5-5",
+ "openai": "gpt-6.1-terra",
+ "gemini": "gemini-3.5-flash-lite",
+ "note": "Light model suggested for each provider in Settings > AI helper. Edit and commit this file to update the suggestions. Names can be overridden in the app."
+}
