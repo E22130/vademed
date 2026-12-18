@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17",
+ "checked": "2026-12-18",
  "note": "Hand-checked against the societies’ own pages and news releases. Dates and details can change, so confirm on the society website before planning.",
  "meetings": [
   {
@@ -197,7 +197,8 @@
     "Therapy recommendations were updated to reflect new trial evidence. A patient version is available."
    ],
    "url": "https://www.escardio.org/news/press/press-releases/major-changes-made-to-the-esc-guidelines-on-heart-failure/",
-   "src": "ESC press release"
+   "src": "ESC press release",
+   "doi": "10.1093/eurheartj/ehag100"
   },
   {
    "s": [
@@ -211,7 +212,8 @@
     "Stress the wide benefits of rehabilitation programs: quality of life, fitness, confidence and mental well-being, with a lower risk of future complications."
    ],
    "url": "https://www.acc.org/latest-in-cardiology/articles/2026/08/29/08/48/mon-guidelines-esc-2026",
-   "src": "ACC summary of ESC Congress 2026"
+   "src": "ACC summary of ESC Congress 2026",
+   "doi": "10.1093/eurheartj/ehag099"
   },
   {
    "s": [
@@ -227,7 +229,8 @@
     "Take a cross-specialty approach that links how the organ systems affect each other."
    ],
    "url": "https://www.escardio.org/news/press/press-releases/new-esc-guidelines-recommend-all-patients-with-heart-disease-are-tested-for-kidney-disease/",
-   "src": "ESC press release"
+   "src": "ESC press release",
+   "doi": "10.1093/eurheartj/ehag098"
   },
   {
    "s": [
@@ -241,7 +244,9 @@
     "Read the full document for the exact criteria changes."
    ],
    "url": "https://www.acc.org/Latest-in-Cardiology/Articles/2026/10/01/01/Feature-ESC-Congress-2026",
-   "src": "ACC feature on ESC Congress 2026"
+   "src": "ACC feature on ESC Congress 2026",
+   "pmc": "PMC13523810",
+   "doi": "10.5334/gh.1578"
   },
   {
    "s": [
@@ -259,7 +264,8 @@
     "Pushes earlier lifestyle action (Life’s Essential 8), counts reproductive risk factors, and includes children when assessing familial risk."
    ],
    "url": "https://www.acc.org/About-ACC/Press-Releases/2026/03/13/18/01/ACCAHA-Issue-Updated-Guideline-For-Managing-Lipids-Cholesterol",
-   "src": "ACC and AHA press release"
+   "src": "ACC and AHA press release",
+   "doi": "10.1161/CIR.0000000000001423"
   },
   {
    "s": [
@@ -294,7 +300,9 @@
     "For GOLD group A, initial treatment changes from any bronchodilator to a long-acting antimuscarinic (LAMA)."
    ],
    "url": "https://goldcopd.org/wp-content/uploads/2026/11/KEY-CHANGES-GOLD-2027-13Nov2026.pdf",
-   "src": "GOLD key-changes summary"
+   "src": "GOLD key-changes summary",
+   "pdf": "https://goldcopd.org/wp-content/uploads/2026/11/KEY-CHANGES-GOLD-2027-13Nov2026.pdf",
+   "rl": "Read the key changes"
   },
   {
    "s": [
@@ -309,7 +317,9 @@
     "New comorbidity sections: asthma, pulmonary tuberculosis, obesity, fatty liver and kidney failure."
    ],
    "url": "https://goldcopd.org/wp-content/uploads/2025/11/KEY-CHANGES-GOLD-2026-10Nov2025.pdf",
-   "src": "GOLD key-changes summary"
+   "src": "GOLD key-changes summary",
+   "pdf": "https://goldcopd.org/wp-content/uploads/2025/11/KEY-CHANGES-GOLD-2026-10Nov2025.pdf",
+   "rl": "Read the key changes"
   },
   {
    "s": [
