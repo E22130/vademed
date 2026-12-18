@@ -69,3 +69,15 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 - **Specialties menu:** with the menu open, type the first letters of a specialty. It is selected as soon as the letters match only one.
 - **Models:** `data/models.json` holds the suggested light model for each provider and the date it was checked. Settings > AI helper also has "Find current light models with my key", which asks the provider itself.
 
+## Version 0.8: polish, offline, install (stage 8)
+- **Find free full text, rebuilt:** it now checks by itself when you open a paper that has a DOI but no free copy, runs both lookups at once, gives up after 8 seconds per service, shows a live "looking..." message with a seconds counter, and always ends with a clear result: found (opens in the reader), a free version on another site (link), none found, or could not check. Results are remembered in your browser.
+- **Install and offline:** `manifest.webmanifest`, `sw.js` and the `icons` folder make VadeMed installable (Settings > About > Install, or the browser's install icon). Offline it shows the last saved data. **Needed once:** in `.github/workflows/update.yml`, in the step that copies files into `_site`, add the line `cp -r manifest.webmanifest sw.js icons _site/` (same indentation as the neighbouring `cp` lines), then run the workflow.
+- **Android app:** after the site is installable, open pwabuilder.com, enter the site address, and choose Android to download a package. It is the same website in an app shell, so updates reach the app automatically.
+- **Accessibility:** skip link, focus returns to where you were when a panel closes and is kept when it refreshes, screen-reader announcements for the free-text finder, labelled dialogs, menu state, and the keyboard shortcuts list now includes type-to-select.
+- **Models:** see `data/models.json`; edit it to change the suggested light model for each provider.
+
+## Sharing with colleagues
+1. Send the site address. On a phone, open it in Chrome, then menu > Install app. On iPhone use Safari > Share > Add to Home Screen.
+2. Ask them to try: open a paper, press Explain simply, save a paper, switch to Arabic, open the specialties menu and type a few letters, and open a guideline.
+3. Ask them to send what felt slow, confusing or wrong, with the device and browser used, through the feedback link in Settings > About.
+
