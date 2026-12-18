@@ -12,7 +12,7 @@
 :root{--bg:#0A0D12;--hd:#0F141B;--s1:#121821;--s2:#1B222D;--line:#242C38;--tx:#E6EAF0;--mu:#8D97A7;--ac:#0E7C91;--act:#38B6CC;--ac2:color-mix(in srgb,var(--ac) 22%,var(--bg));--on:#fff;--sans:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;--ser:"Source Serif 4",Georgia,serif;--d:1;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html[data-theme=light]{--bg:#F3F5F8;--hd:#fff;--s1:#fff;--s2:#E9EDF3;--line:#D5DBE5;--tx:#11161D;--mu:#576173;--act:#0B7186;color-scheme:light}
 html[dir=rtl]{--d:-1;--ser:"IBM Plex Sans Arabic",system-ui,sans-serif}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:hidden}body{overflow-x:clip;max-width:100vw}.mast,.mast .wrap,.tabs{min-width:0;max-width:100%}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.6 "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:30}
@@ -134,7 +134,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
 .paper.pdfmode{max-width:980px;background:transparent!important;border:0!important;padding:0}
 .pdfwrap{display:flex;flex-direction:column;align-items:center;gap:14px}.pdfpg{max-width:100%;height:auto!important;background:#fff;box-shadow:0 2px 12px #0006}
 .reader.night .pdfwrap{filter:invert(.9) hue-rotate(180deg)}
-@media(max-width:860px){.rbody{grid-template-columns:1fr}.rout{display:none}}
+@media(max-width:860px){.rbody{grid-template-columns:minmax(0,1fr)}.rout{display:none}}
 html[data-density=compact] .row{padding:10px 0}html[data-density=compact] .sec{margin-top:26px}html[data-density=compact] main{padding-block:22px 36px}html[data-density=compact] .row h3{font-size:17px}html[data-density=compact] .rail .row{padding:7px 0}
 .dif{font-weight:500}.dif.easy{color:color-mix(in srgb,#2E9E6B 78%,var(--tx))}.dif.medium{color:color-mix(in srgb,#D99A1E 80%,var(--tx))}.dif.hard{color:color-mix(in srgb,#D6586B 80%,var(--tx))}
 .gx{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--s1);font-size:14px}.gx h4{margin:12px 0 4px;font-size:13px;color:var(--mu);font-weight:500}.gx h4:first-child{margin-top:0}
@@ -143,6 +143,32 @@ html[data-density=compact] .row{padding:10px 0}html[data-density=compact] .sec{m
 .gx ul{margin:4px 0;padding-inline-start:18px}.gact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .lead .sd{max-width:75ch}.row .sd{max-width:95ch}@media(max-width:860px){.wrap{padding-inline:16px}.grid{grid-template-columns:1fr;gap:12px}.logo small{display:none}.tools{max-width:none;flex-basis:100%}main{padding-block:24px 40px}}
 @media(prefers-reduced-motion:reduce){.drawer{transition:none}.up.busy svg{animation:none}}
+
+.ti,.gear,.ls{display:none}#bset{display:inline-flex;align-items:center;gap:6px}
+button,a,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.drawer,.modal,.rscroll{overscroll-behavior-y:contain}
+@media(max-width:700px){
+input,select,textarea{font-size:16px}
+.btn{min-height:40px}
+.mastin{padding-block:10px 6px;gap:8px}
+.logo{font-size:20px}.logo svg{width:28px;height:25px}
+.tools{gap:8px}
+#bset .bl,.up .lbl{display:none}
+#bset .gear{display:block}
+#bset,.up{padding-inline:11px;min-width:40px;justify-content:center}
+.drawer{width:100%;padding-inline:18px}
+.modal.on{inset:0;margin:0;width:100%;height:100%;border-radius:0;border:0}
+.mgrid{grid-template-columns:1fr 1fr;gap:0 18px}
+html[data-navpos="bottom"] body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+html[data-navpos="bottom"] #nav{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;gap:0;justify-content:space-around;background:var(--hd);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px));overflow:visible;white-space:normal}
+html[data-navpos="bottom"] #nav a,html[data-navpos="bottom"] #nav .tabbtn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;font-size:11px;line-height:1.2;border:0;text-align:center}
+html[data-navpos="bottom"] #nav a:first-child{order:0}html[data-navpos="bottom"] #nav .tabbtn{order:1}html[data-navpos="bottom"] #nav a:not(:first-child){order:2}
+html[data-navpos="bottom"] #nav .tl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-navpos="bottom"] #nav .on{color:var(--act)}html[data-navpos="bottom"] #nav .lf{display:none}html[data-navpos="bottom"] #nav .ls{display:inline}
+html[data-navpos="bottom"] .ti{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-navpos="bottom"] #nav .chev{display:none}
+html[data-navpos="bottom"] .mega{position:fixed;inset-inline:0;top:auto;bottom:calc(62px + env(safe-area-inset-bottom,0px));max-height:68vh;z-index:29;border-top:1px solid var(--line);box-shadow:0 -10px 30px #0009}
+}
 </style>
 </head>
 <body>
@@ -185,8 +211,8 @@ let lang=ST.get('lang','en'),theme=ST.get('theme','dark'),follows=ST.get('follow
 const t=k=>L[lang][k];let li=1;saved=saved.map(String);let sp=ST.get('savedp',{});const getP=id=>ALL.find(p=>String(p.id)===String(id))||(sp[id]?norm(sp[id]):undefined);let F={ty:[],oa:false,days:0,sort:'new',sp:''},lim=30,lc=false;
 let NEWS=[],pinned=null,CFG=null,menuOpen=false,upBusy=false,upMsg='',upProg='',lastLive=ST.get('lastLive',''),extra=ST.get('extra',[]);
 const tr=(a,b)=>lang==='ar'?b:a;
-const BRAND='#0E7C91',VERSION='0.8';
-const DEF={theme:'dark',accent:BRAND,fs:100,density:'comfortable',width:'fit',night:'auto',noPre:false,cite:'vancouver',prov:'anthropic',model:'',lvl:'early',elang:'auto'};
+const BRAND='#0E7C91',VERSION='0.9';
+const DEF={theme:'dark',accent:BRAND,fs:100,density:'comfortable',width:'fit',night:'auto',noPre:false,cite:'vancouver',prov:'anthropic',model:'',lvl:'early',elang:'auto',navpos:'bottom'};
 let prefs={...DEF,...ST.get('prefs',{})},RD=null,setTab='app',confirmClear=false,cc='';
 const savePrefs=()=>ST.set('prefs',prefs);
 function refilter(){P=ALL.filter(p=>!(prefs.noPre&&p.y==='pre'));if(prefs.noPre)F.ty=F.ty.filter(k=>k!=='pre')}
@@ -203,7 +229,7 @@ function applyPrefs(){
  if(String(prefs.accent).toLowerCase()===BRAND.toLowerCase()){['--ac','--act','--on'].forEach(k=>st.removeProperty(k))}
  else{st.setProperty('--ac',prefs.accent);st.setProperty('--act',tint(prefs.accent,dark));st.setProperty('--on',contrast(hex2rgb(prefs.accent),[255,255,255])>=3.2?'#fff':'#06101F')}
  st.zoom=prefs.fs===100?'':String(prefs.fs/100);
- h.dataset.density=prefs.density;
+ h.dataset.density=prefs.density;h.dataset.navpos=prefs.navpos==='top'?'top':'bottom';
  st.setProperty('--wrap',{fit:'none',wide:'1600px',std:'1180px',narrow:'980px'}[prefs.width]||'none')}
 const isS=p=>saved.includes(String(p.id));
 const route=()=>location.hash.slice(1)||'home';
@@ -366,6 +392,16 @@ function explainPanel(p,pr){const k=hasKey(),pre=`<pre>${esc(pr)}</pre><button c
  return`<h4>${t('explain')}</h4>${aiOpts()}${k?`<button class="btn p" data-aigo="p">${tr('Explain with AI','اشرح بالذكاء الاصطناعي')}</button>`:`<p class="mu small">${tr('No AI key added. Copy the prompt into Claude or ChatGPT, or add a key in Settings > AI helper.','لا يوجد مفتاح. انسخ الطلب إلى Claude أو ChatGPT، أو أضف مفتاحًا من الإعدادات > المساعد الذكي.')}</p>`}${aiBox('p'+p.id)}${k?`<details style="margin-top:12px"><summary class="mu small" style="cursor:pointer">${tr('Show prompt','عرض الطلب')}</summary>${pre}</details>`:pre}`}
 function digestPanel(id){const ws=weekPapers(id),k=hasKey();
  return`<div style="margin:12px 0"><button class="btn" data-dg aria-expanded="${dgOpen}">${tr('This week in ','هذا الأسبوع في ')+sn(id)}</button></div>${dgOpen?`<div class="note2"><h4 style="margin:0 0 8px">${tr('Weekly digest','الملخص الأسبوعي')} (${ws.length})</h4>${ws.length?`<ol style="margin:0;padding-inline-start:20px">${ws.map(p=>`<li style="margin:8px 0"><button class="lnk" style="margin:0;text-align:start" data-open="${p.id}">${esc(clip(p.t,130))}</button><br><span class="mu small">${TY[p.y][lang==='ar'?1:0]}${p.k[0]?' · '+esc(clip(p.k[0],170)):''}</span></li>`).join('')}</ol>`:`<p class="mu">${tr('No papers from the last 7 days in this specialty yet.','لا توجد أبحاث من آخر 7 أيام في هذا التخصص بعد.')}</p>`}${ws.length?aiOpts()+`<div class="gact">${k?`<button class="btn p" data-aigo="d">${tr('Write digest with AI','اكتب الملخص بالذكاء الاصطناعي')}</button>`:''}<button class="btn" data-dgcopy>${dgc?t('copied'):tr('Copy prompt for Claude / ChatGPT','نسخ الطلب إلى Claude / ChatGPT')}</button></div>`+aiBox('d'+id):''}</div>`:''}`}
+let hd=0,skipPop=0;
+const nLay=()=>[RD,setOn,open,menuOpen].filter(Boolean).length;
+function syncHist(){const n=nLay();
+ if(n&&!hd){history.pushState({vm:1},'');hd=1}
+ else if(!n&&hd){hd=0;if(history.state&&history.state.vm){skipPop++;history.back()}}}
+addEventListener('popstate',()=>{
+ if(skipPop){skipPop--;return}
+ if(!hd||!nLay())return;
+ hd=0;if(RD)RD=null;else if(setOn)setOn=false;else if(open)open=null;else if(menuOpen)menuOpen=false;
+ render()});
 function spec(id){
  const ps=P.filter(p=>p.ss.includes(id)),fl=apply(ps,[]);
  return `<div class="grid"><section><h1>${sn(id)}</h1><p class="sd" style="margin:0">${t('news')(ps.length)}</p>${digestPanel(id)}${bar(0,0)}${list(fl,'s',1)}</section><aside class="rail">${railMeet(id)}</aside></div>`}
@@ -430,7 +466,8 @@ function spg(){
  <div class="sg"><h3>${tr('Layout','التخطيط')}</h3>
  ${sr(tr('Interface size','حجم الواجهة'),tr('Scales text and layout together.','يغيّر حجم النص والتخطيط معًا.'),seg('fs',[[90,'90%'],[100,'100%'],[110,'110%'],[125,'125%'],[150,'150%']]))}
  ${sr(tr('Spacing','التباعد'),'',seg('density',[['comfortable',tr('Comfortable','مريح')],['compact',tr('Compact','مضغوط')]]))}
- ${sr(tr('Page width','عرض الصفحة'),tr('Fit screen uses the whole window.','ملاءمة الشاشة تستخدم النافذة كاملة.'),seg('width',[['fit',tr('Fit screen','ملاءمة الشاشة')],['wide',tr('Wide','عريض')],['std',tr('Standard','عادي')],['narrow',tr('Narrow','ضيق')]]))}</div>
+ ${sr(tr('Page width','عرض الصفحة'),tr('Fit screen uses the whole window.','ملاءمة الشاشة تستخدم النافذة كاملة.'),seg('width',[['fit',tr('Fit screen','ملاءمة الشاشة')],['wide',tr('Wide','عريض')],['std',tr('Standard','عادي')],['narrow',tr('Narrow','ضيق')]]))}
+ ${sr(tr('Phone navigation','التنقل على الهاتف'),tr('Where the main tabs sit when the screen is narrow.','مكان التبويبات الرئيسية عندما تكون الشاشة ضيقة.'),seg('navpos',[['bottom',tr('Bottom bar','شريط سفلي')],['top',tr('Top tabs','تبويبات علوية')]]))}</div>
  <div class="sg"><h3>${tr('Language','اللغة')}</h3>${sr(tr('Interface language','لغة الواجهة'),'',seg('lang',[['en','English'],['ar','العربية']],lang))}</div>`;
  if(setTab==='read')return `<h1>${tr('Reading','القراءة')}</h1><div class="sg"><h3>${tr('Paper viewer','عارض الأبحاث')}</h3>${sr(tr('Night mode','الوضع الليلي'),tr('Dark pages in the full-text reader and the PDF view.','صفحات داكنة في القارئ وعارض PDF.'),seg('night',[['auto',tr('Follow theme','حسب السمة')],['on',tr('Always on','دائمًا')],['off',tr('Off','إيقاف')]]))}</div>`;
  if(setTab==='cont')return `<h1>${tr('Content','المحتوى')}</h1><div class="sg"><h3>${tr('Followed specialties','التخصصات المتابَعة')}</h3><p>${tr('These appear on your home page.','تظهر في صفحتك الرئيسية.')}</p><div class="chk">${SP.map(x=>`<label><input type="checkbox" data-follow-cb="${x[0]}" ${follows.includes(x[0])?'checked':''}>${x[li]}</label>`).join('')}</div></div><div class="sg"><h3>${tr('Papers','الأبحاث')}</h3>${sr(tr('Preprints','النسخ الأولية'),tr('Preprints have not been peer reviewed yet.','لم تخضع النسخ الأولية للمراجعة بعد.'),seg('noPre',[[false,tr('Show','إظهار')],[true,tr('Hide by default','إخفاء افتراضيًا')]]))}</div>`;
@@ -438,7 +475,7 @@ function spg(){
  if(setTab==='data'){const ts=lastTs();return `<h1>${tr('Data','البيانات')}</h1><div class="sg"><h3>${tr('Updates','التحديثات')}</h3>${sr(tr('Last updated','آخر تحديث'),'',live&&ts?new Intl.DateTimeFormat(loc(),{dateStyle:'medium',timeStyle:'medium'}).format(new Date(ts)):'—')}${sr(tr('Next automatic update','التحديث التلقائي التالي'),tr('Around this time. GitHub may start it a few minutes late.','في هذا الوقت تقريبًا وقد يتأخر بضع دقائق.'),fmtT(nextAuto()))}</div><div class="sg"><h3>${tr('On this device','على هذا الجهاز')}</h3>${sr(tr('Saved papers','الأبحاث المحفوظة'),saved.length+' '+tr('saved','محفوظة'),confirmClear?`<button class="btn p" data-clrgo>${tr('Yes, clear','نعم، امسح')}</button> <button class="btn" data-clrno>${tr('Cancel','إلغاء')}</button>`:`<button class="btn" data-clr>${tr('Clear saved papers','مسح المحفوظات')}</button>`)}${sr(tr('Storage used','المساحة المستخدمة'),tr('Settings, saved papers and cached updates.','الإعدادات والمحفوظات والتحديثات المخزنة.'),Math.max(1,Math.round(bytes()/1024))+' KB')}${sr(tr('Reset settings','إعادة ضبط الإعدادات'),tr('Restores the default look and options.','يعيد المظهر والخيارات الافتراضية.'),`<button class="btn" data-reset>${tr('Reset','إعادة ضبط')}</button>`)}</div>`}
  if(setTab==='ai'){const pv=PROV[prefs.prov]?prefs.prov:'anthropic',dv=(x,d)=>esc(dft[x]!==undefined?dft[x]:d);return `<h1>${tr('AI helper','المساعد الذكي')}</h1><div class="sg"><h3>${tr('Provider and key','المزود والمفتاح')}</h3><p>${tr('Optional. Without a key, every AI feature still works by copying a ready prompt into Claude or ChatGPT. Your key stays in this browser. When you use an AI button, the paper text and your key go straight from this browser to the provider you pick. VadeMed has no server. Use a key with a spending limit.','اختياري. بدون مفتاح تعمل كل الميزات بنسخ طلب جاهز إلى Claude أو ChatGPT. يبقى المفتاح في هذا المتصفح. عند استخدام زر الذكاء الاصطناعي يُرسل نص البحث والمفتاح مباشرة من المتصفح إلى المزود الذي تختاره. لا يوجد خادم لـ VadeMed. استخدم مفتاحًا بحد إنفاق.')}</p>${sr(tr('Provider','المزود'),'',seg('prov',Object.keys(PROV).map(k=>[k,PROV[k].n]),pv))}${sr(tr('Model','النموذج'),tr('Leave empty to use the suggested light model: ','اتركه فارغًا لاستخدام النموذج الخفيف المقترح: ')+PROV[pv].m+(MDc?' ('+tr('checked ','روجع ')+MDc+')':''),`<input id="mdl" list="mdls" autocomplete="off" placeholder="${PROV[pv].m}" value="${dv('mdl',prefs.model||'')}"><datalist id="mdls">${(mdl.pv===pv?mdl.list:[]).map(i=>`<option value="${esc(i)}">`).join('')}</datalist>`)}<div style="padding:4px 0 12px"><button class="btn" data-mdlr>${mdl.st==='busy'?tr('Checking…','جارٍ الفحص…'):tr('Find current light models with my key','ابحث عن أحدث النماذج الخفيفة بمفتاحي')}</button>${mdl.pv===pv&&mdl.st==='err'?`<p class="note2">${esc(mdl.msg)}</p>`:''}${mdl.pv===pv&&mdl.sug.length?`<div class="fl">${mdl.sug.map(i=>`<button class="btn ${(prefs.model||PROV[pv].m)===i?'on':''}" data-usemodel="${esc(i)}">${esc(i)}</button>`).join('')}</div>`:''}</div>${sr(tr('Your AI key','مفتاح الذكاء الاصطناعي'),'',`<input id="key" type="password" autocomplete="off" value="${dv('key',ST.get('key',''))}">`)}<div style="padding:12px 0"><button class="btn p" data-key>${keyMsg?t('keySaved'):t('saveKey')}</button> <button class="btn" data-keyclear>${t('clear')}</button></div></div><div class="sg"><h3>${tr('Explanations','الشروح')}</h3>${sr(tr('My level','مستواي'),tr('Used by Explain simply and the weekly digest.','يستخدم في الشرح المبسط والملخص الأسبوعي.'),seg('lvl',LVL.map(x=>[x[0],x[lang==='ar'?2:1]])))}${sr(tr('Explanation language','لغة الشرح'),'',seg('elang',[['auto',tr('Interface','الواجهة')],['en','English'],['ar','العربية']]))}</div>`}
  return `<h1>${tr('About','حول')}</h1><div class="abt">${LOGO_FULL}<div><b style="font:600 22px var(--ser)">VadeMed</b> <span class="mu">${VERSION}</span><br><span class="mu">${t('tag')}</span></div></div>
- <div class="sg"><h3>${tr('What’s new','الجديد')}</h3><ul><li><b>0.8</b> ${tr('Install it as an app (works offline with the last saved data), a rebuilt Find free full text that checks automatically and tells you what it finds, better keyboard and screen-reader support, and a skip link.','ثبّته كتطبيق (يعمل دون إنترنت بآخر بيانات محفوظة)، وبحث مُعاد بناؤه عن النص الكامل المجاني يفحص تلقائيًا ويخبرك بالنتيجة، ودعم أفضل للوحة المفاتيح وقارئات الشاشة، ورابط تخطي.')}</li><li><b>0.7.1</b> ${tr('Faster paper loading, type-to-select in the specialties menu, a Find free full text button for paywalled papers, guideline summaries that open in the reader, current light-model suggestions for each AI provider, and the preprint filter hides when preprints are hidden.','تحميل أسرع للأبحاث، اختيار التخصص بالكتابة، زر للبحث عن نص كامل مجاني للأبحاث المدفوعة، ملخصات إرشادات تُفتح في القارئ، اقتراحات نماذج خفيفة حديثة لكل مزود، وإخفاء فلتر النسخ الأولية عند إخفائها.')}</li><li><b>0.7</b> ${tr('AI helper: Explain simply and a weekly digest per specialty, at your level and in English or Arabic. Works with your own key (Claude, OpenAI or Gemini) or by copying a prompt.','المساعد الذكي: شرح مبسط وملخص أسبوعي لكل تخصص بحسب مستواك وبالعربية أو الإنجليزية. يعمل بمفتاحك (Claude أو OpenAI أو Gemini) أو بنسخ طلب جاهز.')}</li><li><b>0.6.1</b> ${tr('Meetings page: new “Show all meetings and guidelines” overview with every specialty side by side.','صفحة المؤتمرات: عرض شامل جديد لكل التخصصات جنبًا إلى جنب.')}</li><li><b>0.6</b> ${tr('Meetings and guidelines: checked dates for the big 2027 meetings and plain-language summaries of what recent guideline updates changed, per specialty.','المؤتمرات والإرشادات: مواعيد مؤكدة لأهم مؤتمرات 2027 وملخصات لما غيّرته تحديثات الإرشادات الأخيرة لكل تخصص.')}</li><li><b>0.5</b> ${tr('Research gap finder: topic gaps ranked easy, medium and hard, plus signals from recent papers.','باحث فجوات الأبحاث: فجوات المواضيع مصنفة سهل ومتوسط وصعب، مع إشارات من الأبحاث الحديثة.')}</li><li><b>0.4.1</b> ${tr('New book logo and browser-tab icon.','شعار جديد على شكل كتاب وأيقونة جديدة للتبويب.')}</li><li><b>0.4</b> ${tr('New logo and brand colour, themes and accent colours, layout options, an in-app paper reader with full text and PDF, citations, and a redesigned settings window.','شعار ولون جديدان، سمات وألوان مميزة، خيارات التخطيط، قارئ أبحاث بنص كامل وPDF، استشهادات، ونافذة إعدادات جديدة.')}</li><li><b>0.3</b> ${tr('News top story, update button, 25 specialties.','أبرز خبر، زر التحديث، 25 تخصصًا.')}</li><li><b>0.2</b> ${tr('Search, filters and saved lists.','البحث والتصفية والقوائم المحفوظة.')}</li></ul></div>
+ <div class="sg"><h3>${tr('What’s new','الجديد')}</h3><ul><li><b>0.9</b> ${tr('Phone mode: bottom tab bar (switch to top tabs in Settings > Appearance), full-screen panels, the Android back button closes panels instead of leaving the app, and a reader that shows the abstract and a live progress counter while a paper downloads, and keeps opened papers on your phone.','وضع الهاتف: شريط تبويبات سفلي (يمكن تحويله لتبويبات علوية من الإعدادات > المظهر)، ألواح بملء الشاشة، وزر الرجوع في أندرويد يغلق اللوح بدل الخروج من التطبيق، وقارئ يعرض الملخص وعدّاد تقدم مباشر أثناء تنزيل البحث ويحتفظ بالأبحاث المفتوحة على هاتفك.')}</li><li><b>0.8</b> ${tr('Install it as an app (works offline with the last saved data), a rebuilt Find free full text that checks automatically and tells you what it finds, better keyboard and screen-reader support, and a skip link.','ثبّته كتطبيق (يعمل دون إنترنت بآخر بيانات محفوظة)، وبحث مُعاد بناؤه عن النص الكامل المجاني يفحص تلقائيًا ويخبرك بالنتيجة، ودعم أفضل للوحة المفاتيح وقارئات الشاشة، ورابط تخطي.')}</li><li><b>0.7.1</b> ${tr('Faster paper loading, type-to-select in the specialties menu, a Find free full text button for paywalled papers, guideline summaries that open in the reader, current light-model suggestions for each AI provider, and the preprint filter hides when preprints are hidden.','تحميل أسرع للأبحاث، اختيار التخصص بالكتابة، زر للبحث عن نص كامل مجاني للأبحاث المدفوعة، ملخصات إرشادات تُفتح في القارئ، اقتراحات نماذج خفيفة حديثة لكل مزود، وإخفاء فلتر النسخ الأولية عند إخفائها.')}</li><li><b>0.7</b> ${tr('AI helper: Explain simply and a weekly digest per specialty, at your level and in English or Arabic. Works with your own key (Claude, OpenAI or Gemini) or by copying a prompt.','المساعد الذكي: شرح مبسط وملخص أسبوعي لكل تخصص بحسب مستواك وبالعربية أو الإنجليزية. يعمل بمفتاحك (Claude أو OpenAI أو Gemini) أو بنسخ طلب جاهز.')}</li><li><b>0.6.1</b> ${tr('Meetings page: new “Show all meetings and guidelines” overview with every specialty side by side.','صفحة المؤتمرات: عرض شامل جديد لكل التخصصات جنبًا إلى جنب.')}</li><li><b>0.6</b> ${tr('Meetings and guidelines: checked dates for the big 2027 meetings and plain-language summaries of what recent guideline updates changed, per specialty.','المؤتمرات والإرشادات: مواعيد مؤكدة لأهم مؤتمرات 2027 وملخصات لما غيّرته تحديثات الإرشادات الأخيرة لكل تخصص.')}</li><li><b>0.5</b> ${tr('Research gap finder: topic gaps ranked easy, medium and hard, plus signals from recent papers.','باحث فجوات الأبحاث: فجوات المواضيع مصنفة سهل ومتوسط وصعب، مع إشارات من الأبحاث الحديثة.')}</li><li><b>0.4.1</b> ${tr('New book logo and browser-tab icon.','شعار جديد على شكل كتاب وأيقونة جديدة للتبويب.')}</li><li><b>0.4</b> ${tr('New logo and brand colour, themes and accent colours, layout options, an in-app paper reader with full text and PDF, citations, and a redesigned settings window.','شعار ولون جديدان، سمات وألوان مميزة، خيارات التخطيط، قارئ أبحاث بنص كامل وPDF، استشهادات، ونافذة إعدادات جديدة.')}</li><li><b>0.3</b> ${tr('News top story, update button, 25 specialties.','أبرز خبر، زر التحديث، 25 تخصصًا.')}</li><li><b>0.2</b> ${tr('Search, filters and saved lists.','البحث والتصفية والقوائم المحفوظة.')}</li></ul></div>
  <div class="sg"><h3>${tr('Sources','المصادر')}</h3><p>${tr('Papers: PubMed and medRxiv. Full text: Europe PMC. Meetings and guidelines: the societies’ own pages and releases. News: WHO, FDA, STAT, MedPage Today, BBC Health, NPR Health, ScienceDaily and Medical Xpress.','الأبحاث: PubMed وmedRxiv. النص الكامل: Europe PMC. الأخبار: WHO وFDA وSTAT وMedPage Today وBBC Health وNPR Health وScienceDaily وMedical Xpress.')}</p></div>
  <div class="sg"><h3>${tr('Disclaimer','إخلاء مسؤولية')}</h3><p>${tr('VadeMed is for education. It is not medical advice. Abstracts and papers belong to their publishers and authors.','VadeMed للتعليم وليس نصيحة طبية. الملخصات والأبحاث ملك لناشريها ومؤلفيها.')}</p></div>
  <div class="sg"><h3>${tr('Feedback','الملاحظات')}</h3><p><a class="lnk" href="https://github.com/E22130/vademed/issues/new" target="_blank" rel="noopener">${tr('Report a problem or suggest a feature','أبلغ عن مشكلة أو اقترح ميزة')}</a></p></div>
@@ -493,7 +530,8 @@ function jats(doc){
  return{html,outline}}
 function fallbackHtml(){const p=RD.p;return `<h1>${esc(p.t)}</h1><p>${tr('This paper can’t be shown inside VadeMed. The publisher may not allow it, or the full text is not in the free open-access set.','لا يمكن عرض هذا البحث داخل VadeMed. قد لا يسمح الناشر بذلك أو أن النص الكامل غير متاح مجانًا.')}</p><p><a class="lnk" href="${safe(p.url)}" target="_blank" rel="noopener">${tr('Open the source page','فتح صفحة المصدر')}</a></p>${/^https?:/.test(p.pdf||'')?`<p><a class="lnk" href="${esc(p.pdf)}" target="_blank" rel="noopener">${tr('Open the free PDF in a new tab','فتح ملف PDF المجاني في تبويب جديد')}</a></p>`:''}${p.pmc?`<p><a class="lnk" href="https://pmc.ncbi.nlm.nih.gov/articles/${esc(p.pmc)}/" target="_blank" rel="noopener">PubMed Central</a></p>`:''}<h2>${tr('Abstract','الملخص')}</h2><p>${esc(p.a||'')}</p>`}
 function barHtml(){const p=RD.p;return `<button class="btn" data-rclose>${tr('Back','رجوع')}</button><div class="rt"><b>${esc(clip(p.t,90))}</b></div><div class="rtabs">${p.pmc&&!p.ponly?`<button class="${RD.tab==='text'?'on':''}" data-rt="text">${tr('Full text','النص الكامل')}</button>`:''}<button class="${RD.tab==='pdf'?'on':''}" data-rt="pdf">PDF</button></div><div class="rtools">${RD.tab==='text'?`<input id="rf" type="search" placeholder="${tr('Find in paper','بحث في البحث')}" value="${esc(RD.q||'')}"><span id="rcnt" class="mu small"></span><button class="btn" data-rfs="-1">A−</button><button class="btn" data-rfs="1">A+</button>`:`<button class="btn" data-rpz="-.2">−</button><button class="btn" data-rpz=".2">+</button>`}<button class="btn" data-rnight>${nightOn()?tr('Day','نهار'):tr('Night','ليل')}</button>${p.gl?'':`<button class="sv ${isS(p)?'on':''}" data-save="${p.id}" aria-label="${t('save')}">${bm}</button>`}<a class="btn" href="${safe(p.url)}" target="_blank" rel="noopener">${tr('Source','المصدر')}</a></div>`}
-function paintReader(full){
+function paintReader(full){paintReader0(full);syncHist()}
+function paintReader0(full){
  const el=$('#reader');
  if(!RD){el.classList.remove('on');document.body.style.overflow='';return}
  el.classList.add('on');document.body.style.overflow='hidden';el.classList.toggle('night',nightOn());
@@ -502,17 +540,32 @@ function paintReader(full){
  if(!full)return;
  $('#rout').innerHTML=RD.tab==='text'&&RD.st==='ok'?RD.outline.map(o=>`<a data-go="${o[0]}" class="l${o[2]}">${esc(o[1])}</a>`).join(''):'';
  const pp=$('#paper');pp.style.fontSize=RD.fs+'px';pp.classList.toggle('pdfmode',RD.tab==='pdf'&&RD.st==='ok');
- if(RD.st==='load')pp.innerHTML=`<p style="opacity:.6">${tr('Loading…','جارٍ التحميل…')}</p>`;
+ if(RD.st==='load'){pp.innerHTML=`<p class="mu" role="status" id="rpg"></p>${RD.p.a?`<h2>${tr('Abstract','الملخص')}</h2><p>${esc(RD.p.a)}</p>`:''}`;tickLoad()}
  else if(RD.st==='err')pp.innerHTML=fallbackHtml();
- else if(RD.tab==='text'){pp.innerHTML=RD.html;if(RD.q)hlPaper()}
+ else if(RD.tab==='text'){pp.innerHTML=RD.html+(RD.tdl!=null?`<p class="mu small">${tr('Loaded in ','تم التحميل في ')}${((RD.tdl+(RD.trn||0))/1000).toFixed(1)}s (${tr('download','التنزيل')} ${(RD.tdl/1000).toFixed(1)}s)</p>`:'');if(RD.q)hlPaper()}
  else pp.innerHTML='<div class="pdfwrap" id="pdfwrap"></div>';
  $('#rscroll').scrollTop=0}
-function openReader(id){const p=typeof id==='object'?id:getP(id);if(!p)return;useOA(p);open=null;RD={id:String(p.id),p,tab:p.pmc&&!p.ponly?'text':'pdf',st:'load',html:'',outline:[],fs:ST.get('rfs',18),nz:null,pz:1,q:'',marks:[],hi:-1};render();paintReader(true);RD.tab==='text'?loadText():showPdf()}
-function readerTab(k){RD.tab=k;RD.st='load';paintReader(true);k==='text'?loadText():showPdf()}
+function openReader(id){const p=typeof id==='object'?id:getP(id);if(!p)return;useOA(p);open=null;RD={id:String(p.id),p,tab:p.pmc&&!p.ponly?'text':'pdf',st:'load',t0:Date.now(),html:'',outline:[],fs:ST.get('rfs',18),nz:null,pz:1,q:'',marks:[],hi:-1};render();paintReader(true);RD.tab==='text'?loadText():showPdf()}
+function readerTab(k){RD.tab=k;RD.st='load';RD.t0=Date.now();paintReader(true);k==='text'?loadText():showPdf()}
 const TXT=new Map(),PDFB=new Map();
 const pdfUrl=p=>p.pdf||('https://europepmc.org/backend/ptpmcrender.fcgi?accid='+p.pmc+'&blobtype=pdf');
 function cached(m,k,f){if(!m.has(k)){const pr=f();pr.catch(()=>m.delete(k));m.set(k,pr);if(m.size>6)m.delete(m.keys().next().value)}return m.get(k)}
-const fetchXml=pmc=>cached(TXT,pmc,()=>fetch('https://www.ebi.ac.uk/europepmc/webservices/rest/'+pmc+'/fullTextXML').then(r=>{if(!r.ok)throw 0;return r.text()}));
+const PRG={};let tkT=0;
+async function xmlGet(pmc){
+ const key='https://vademed.invalid/xml/'+pmc;
+ try{const c=await caches.open('vademed-papers'),h=await c.match(key);if(h){PRG[pmc]={b:1,hit:1};return await h.text()}}catch(e){}
+ const r=await fetch('https://www.ebi.ac.uk/europepmc/webservices/rest/'+pmc+'/fullTextXML');if(!r.ok)throw 0;
+ const p=PRG[pmc]={b:0};let txt;
+ if(r.body&&r.body.getReader&&window.TextDecoder){const rd=r.body.getReader(),dec=new TextDecoder(),parts=[];for(;;){const x=await rd.read();if(x.done)break;p.b+=x.value.length;parts.push(dec.decode(x.value,{stream:true}))}parts.push(dec.decode());txt=parts.join('')}
+ else{txt=await r.text();p.b=txt.length}
+ try{const c=await caches.open('vademed-papers');await c.put(key,new Response(txt));const ks=await c.keys();if(ks.length>40)await c.delete(ks[0])}catch(e){}
+ return txt}
+const fetchXml=pmc=>cached(TXT,pmc,()=>xmlGet(pmc));
+function tickLoad(){clearInterval(tkT);
+ const f=()=>{const e=$('#rpg');if(!RD||RD.st!=='load'||!e){clearInterval(tkT);return}
+  const g=PRG[RD.p.pmc]||{b:0},el=Math.round((Date.now()-(RD.t0||Date.now()))/1000);
+  e.textContent=(RD.tab==='text'?(g.hit?tr('Opening your saved copy… ','جارٍ فتح النسخة المحفوظة… '):tr('Downloading the paper… ','جارٍ تنزيل البحث… ')+(g.b?(g.b/1048576).toFixed(1)+' MB · ':'')):tr('Loading the PDF… ','جارٍ تحميل PDF… '))+el+'s'};
+ f();tkT=setInterval(f,300)}
 const fetchPdf=u=>cached(PDFB,u,()=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}));
 function prefetch(p){if(p.pmc&&!p.ponly)fetchXml(p.pmc).catch(()=>{});else if(p.pdf||p.pmc){loadPdfJs().catch(()=>{});fetchPdf(pdfUrl(p)).catch(()=>{})}}
 const useOA=p=>{const c=OAC[p.id];if(c)Object.assign(p,c)};
@@ -541,7 +594,7 @@ const glId=g=>'gl:'+g.t.slice(0,60);
 async function readGuideline(t){const g=GD.guidelines.find(x=>x.t===t);if(!g)return;const id=glId(g),p={id,t:g.t,j:g.o,doi:g.doi||'',pmc:g.pmc||'',pdf:g.pdf||'',url:g.url||'',a:g.chg.join(' '),gl:1,au:[],s:g.s[0],ss:g.s,k:[],y:'guide'};useOA(p);
  if(!p.pmc&&!p.pdf&&p.doi){OAR[id]={st:'busy',t0:Date.now()};render();const o=await findOA(p);if(o.pmc||o.pdf){const q=oaGot(o);Object.assign(p,q);OAC[id]=q;ST.set('oac',OAC);delete OAR[id]}else OAR[id]=o.page?{st:'page',page:o.page}:{st:o.st}}
  if(p.pmc||p.pdf)openReader(p);else render()}
-async function loadText(){const r=RD;try{const doc=new DOMParser().parseFromString(await fetchXml(r.p.pmc),'text/xml');if(doc.querySelector('parsererror')||!doc.querySelector('body'))throw 0;const o=jats(doc);r.html=o.html;r.outline=o.outline;r.st='ok'}catch(e){r.st='err'}if(RD===r)paintReader(true)}
+async function loadText(){const r=RD;try{const x=await fetchXml(r.p.pmc);r.tdl=Date.now()-r.t0;const t1=Date.now(),doc=new DOMParser().parseFromString(x,'text/xml');if(doc.querySelector('parsererror')||!doc.querySelector('body'))throw 0;const o=jats(doc);r.html=o.html;r.outline=o.outline;r.st='ok';r.trn=Date.now()-t1}catch(e){r.st='err'}if(RD===r)paintReader(true)}
 async function loadPdfJs(){if(window.pdfjsLib)return;await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
 async function showPdf(){const r=RD,u=r.p.pdf||('https://europepmc.org/backend/ptpmcrender.fcgi?accid='+r.p.pmc+'&blobtype=pdf');try{await loadPdfJs();const buf=await fetchPdf(u);const doc=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;r.pdf=doc;r.st='ok';if(RD!==r)return;paintReader(true);await renderPdf()}catch(e){r.st='err';if(RD===r)paintReader(true)}}
 async function renderPdf(){const r=RD,box=$('#pdfwrap');if(!box||!r||!r.pdf)return;box.innerHTML='';const w=box.clientWidth||800;for(let n=1;n<=r.pdf.numPages;n++){const pg=await r.pdf.getPage(n),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:(w/v0.width)*r.pz}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;c.className='pdfpg';box.appendChild(c);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;if(RD!==r)return}}
@@ -554,9 +607,10 @@ function render(){
  li=lang==='ar'?2:1;
  const r=route(),h=document.documentElement,isSp=SP.some(s=>s[0]===r)&&!q;
  h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';applyPrefs();
- $('#q').placeholder=t('search');$('#bset').textContent=t('settings');$('#tag').textContent=t('tag');
+ $('#q').placeholder=t('search');$('#bset').innerHTML='<svg class="gear" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="bl">'+t('settings')+'</span>';$('#bset').setAttribute('aria-label',t('settings'));$('#tag').textContent=t('tag');
  const on=id=>r===id&&!q?'on':'';
- $('#nav').innerHTML=[['home',t('home')],['saved',t('saved')+(saved.length?' ('+saved.length+')':'')],['gaps',tr('Research gaps','فجوات الأبحاث')],['meetings',t('meet')]].map(i=>`<a href="#${i[0]}" class="${on(i[0])}">${i[1]}</a>`).join('')+`<button class="tabbtn ${isSp||menuOpen?'on':''}" data-spmenu aria-expanded="${menuOpen}">${isSp?sn(r):t('specs')}<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>`;
+ const ICO={home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',saved:'<path d="M6 3h12v18l-6-4-6 4z"/>',gaps:'<path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3"/>',meetings:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',specs:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'},ti=k=>`<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+ $('#nav').innerHTML=[['home',t('home')],['saved',t('saved')+(saved.length?' ('+saved.length+')':'')],['gaps',tr('Research gaps','فجوات الأبحاث')],['meetings',t('meet')]].map(i=>`<a href="#${i[0]}" class="${on(i[0])}">${ti(i[0])}<span class="tl">${i[0]==='meetings'?`<span class="lf">${i[1]}</span><span class="ls">${tr('Meetings','المؤتمرات')}</span>`:i[1]}</span></a>`).join('')+`<button class="tabbtn ${isSp||menuOpen?'on':''}" data-spmenu aria-expanded="${menuOpen}">${ti('specs')}<span class="tl">${isSp?sn(r):t('specs')}</span><svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>`;
  if(!menuOpen)tb='';$('#mega').classList.toggle('on',menuOpen);document.querySelectorAll('[data-spmenu]').forEach(b=>{b.setAttribute('aria-expanded',menuOpen);b.setAttribute('aria-haspopup','true')});
  $('#mgrid').innerHTML=[...SP].sort((a,b)=>a[li].localeCompare(b[li],lang)).map(x=>`<a href="#${x[0]}" class="${r===x[0]&&!q?'on':''} ${tb?(tbHit(x)?'hit':'dim'):''}">${x[li]}<small>${P.filter(p=>p.ss.includes(x[0])).length}</small></a>`).join('')+(tb?`<div class="tbh">${tr('Typing','كتابة')}: “${esc(tb)}” — ${SP.filter(tbHit).map(x=>x[li]).join(', ')}</div>`:'');
  paintUp();

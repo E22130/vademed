@@ -81,3 +81,11 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 2. Ask them to try: open a paper, press Explain simply, save a paper, switch to Arabic, open the specialties menu and type a few letters, and open a guideline.
 3. Ask them to send what felt slow, confusing or wrong, with the device and browser used, through the feedback link in Settings > About.
 
+## Version 0.9: phone mode
+- **Bottom tab bar** on phones (Home, Specialties, Saved, Research gaps, Meetings). Settings > Appearance > Phone navigation switches back to top tabs. On a computer nothing changes.
+- **Compact top bar** on phones: search, an update icon and a settings icon.
+- **Full-screen panels** for settings and papers, and the **Android back button closes the top panel** instead of leaving the app.
+- **Reader loading:** the abstract shows straight away with a live "Downloading... N MB, N s" counter. Papers you open are kept on the phone, so reopening is instant and works offline. A small "Loaded in N s (download N s)" line at the end of each paper shows where the time went.
+- **Layout fix (0.8.1):** the page could grow wider than a phone screen because of the tab row; it now always fits.
+- `sw.js` was updated so the saved-paper cache survives app updates. Upload it with `index.html`.
+
