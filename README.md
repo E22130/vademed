@@ -89,3 +89,15 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 - **Layout fix (0.8.1):** the page could grow wider than a phone screen because of the tab row; it now always fits.
 - `sw.js` was updated so the saved-paper cache survives app updates. Upload it with `index.html`.
 
+## Version 0.9.1
+- **Settings button:** tapping its label or icon now opens settings, not just the empty space in the box.
+- **Paper downloads:** the app now asks Europe PMC and NCBI at the same time and uses whichever answers first, gives up after 60 seconds, and shows a clear message with **Try again** and **Try the PDF view** buttons. The line at the end of each paper says which source delivered it.
+- **Fonts:** now served from the app itself (`icons/fonts`) instead of Google Fonts: faster, works offline, no flash of the wrong font. These files are copied by the same `cp -r ... icons` line you already added to the workflow.
+- **Animations:** gentle fade between pages, sheets that slide up, press feedback on buttons, loading placeholders in the reader, and everything is switched off for people who turn on "reduce motion".
+- **AI that works with any plan:** every Explain and Weekly digest panel now has **ChatGPT**, **Claude**, **Gemini** and **Copy prompt** buttons. They copy the prompt and open that app. ChatGPT and Claude are filled in automatically when the prompt is short enough for a link. Otherwise paste it.
+- **On-device AI:** where Chrome supports its built-in model, an **On this device (free, English)** button appears. No key, no account.
+- **Free Gemini key:** Settings > AI helper shows how to get one when Gemini is selected.
+
+## Version 0.9.2
+- **Phone home page in clear parts:** a switch at the top of the home page on phones chooses News (top story and more news), Your specialties (headlines from the specialties you follow), or Latest research. Specialty pages get Papers and Meetings and guidelines. Computers keep the side-by-side layout.
+
