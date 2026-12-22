@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-18",
+ "checked": "2026-12-19",
  "note": "Hand-checked against the societies’ own pages and news releases. Dates and details can change, so confirm on the society website before planning.",
  "meetings": [
   {
@@ -16,36 +16,70 @@
   },
   {
    "s": [
-    "cardiology"
+    "radiology"
    ],
-   "n": "ACC.27 Together With WCC",
-   "o": "American College of Cardiology and World Heart Federation",
-   "start": "2027-04-10",
-   "end": "2027-04-12",
-   "w": "Houston, USA",
-   "url": "https://accscientificsession.acc.org/"
+   "n": "RSNA 2026 Annual Meeting",
+   "o": "Radiological Society of North America",
+   "start": "2026-11-29",
+   "end": "2026-12-03",
+   "w": "Chicago, USA"
   },
   {
    "s": [
-    "cardiology"
+    "allimm"
    ],
-   "n": "ESC Congress 2027",
-   "o": "European Society of Cardiology",
-   "start": "2027-08-27",
-   "end": "2027-08-30",
-   "w": "Milan, Italy",
-   "url": "https://www.escardio.org/events/congresses/esc-congress/future-destinations/"
+   "n": "AAAAI Annual Meeting 2027",
+   "o": "American Academy of Allergy, Asthma & Immunology",
+   "start": "2027-02-19",
+   "end": "2027-02-22",
+   "w": "New Orleans, USA",
+   "url": "https://annualmeeting.aaaai.org/",
+   "note": "The Discovery basic-science meeting runs alongside on 18–20 February."
   },
   {
    "s": [
-    "cardiology"
+    "orthopedics"
    ],
-   "n": "AHA Scientific Sessions 2027",
-   "o": "American Heart Association",
-   "start": "2027-11-05",
-   "end": "2027-11-08",
-   "w": "Boston, USA",
-   "url": "https://exhibitatsessions.org/scientific-sessions/future-meetings/"
+   "n": "AAOS 2027 Annual Meeting",
+   "o": "American Academy of Orthopaedic Surgeons",
+   "start": "2027-03-03",
+   "end": "2027-03-06",
+   "w": "Las Vegas, USA",
+   "url": "https://www.aaos.org/annual/",
+   "note": "Now a four-day meeting, Wednesday to Saturday."
+  },
+  {
+   "s": [
+    "radiology"
+   ],
+   "n": "ECR 2027 (European Congress of Radiology)",
+   "o": "European Society of Radiology",
+   "start": "2027-03-03",
+   "end": "2027-03-07",
+   "w": "Vienna, Austria",
+   "url": "https://www.myesr.org/congress/"
+  },
+  {
+   "s": [
+    "urology"
+   ],
+   "n": "EAU27 (42nd Annual EAU Congress)",
+   "o": "European Association of Urology",
+   "start": "2027-03-19",
+   "end": "2027-03-22",
+   "w": "Amsterdam, Netherlands",
+   "url": "https://eaucongress.uroweb.org/"
+  },
+  {
+   "s": [
+    "dermatology"
+   ],
+   "n": "AAD Annual Meeting 2027",
+   "o": "American Academy of Dermatology",
+   "start": "2027-03-19",
+   "end": "2027-03-23",
+   "w": "San Francisco, USA",
+   "url": "https://www.aad.org/meetings/annual-meeting"
   },
   {
    "s": [
@@ -61,49 +95,46 @@
   },
   {
    "s": [
-    "oncology"
+    "infectious"
    ],
-   "n": "ASCO Annual Meeting 2027",
-   "o": "American Society of Clinical Oncology",
-   "start": "2027-06-04",
-   "end": "2027-06-08",
-   "w": "Chicago, USA",
-   "url": "https://www.asco.org/annual-meeting",
-   "note": "The main meeting for clinical cancer research."
+   "n": "ESCMID Global 2027",
+   "o": "European Society of Clinical Microbiology and Infectious Diseases",
+   "start": "2027-04-09",
+   "end": "2027-04-13",
+   "w": "Stockholm, Sweden"
   },
   {
    "s": [
-    "oncology",
-    "pulmonology"
+    "cardiology"
    ],
-   "n": "World Conference on Lung Cancer 2027",
-   "o": "IASLC",
-   "start": "2027-09-11",
-   "end": "2027-09-14",
-   "w": "Denver, USA",
-   "url": "https://www.iaslc.org/meetings-webinars/2027-world-conference-lung-cancer"
+   "n": "ACC.27 Together With WCC",
+   "o": "American College of Cardiology and World Heart Federation",
+   "start": "2027-04-10",
+   "end": "2027-04-12",
+   "w": "Houston, USA",
+   "url": "https://accscientificsession.acc.org/"
   },
   {
    "s": [
-    "oncology"
+    "internal"
    ],
-   "n": "ESMO Congress 2027",
-   "o": "European Society for Medical Oncology",
-   "start": "2027-09-17",
-   "end": "2027-09-21",
-   "w": "Barcelona, Spain",
-   "url": "https://www.esmo.org/meeting-calendar/esmo-congress-2027"
+   "n": "ACP Internal Medicine Meeting 2027",
+   "o": "American College of Physicians",
+   "start": "2027-04-15",
+   "end": "2027-04-17",
+   "w": "Los Angeles, USA",
+   "url": "https://annualmeeting.acponline.org/"
   },
   {
    "s": [
-    "hematology"
+    "pediatrics"
    ],
-   "n": "EHA 2027 Congress",
-   "o": "European Hematology Association",
-   "start": "2027-06-10",
-   "end": "2027-06-13",
-   "w": "Barcelona, Spain",
-   "url": "https://ehaweb.org/connect-network/eha2027-congress"
+   "n": "PAS 2027 (98th Pediatric Academic Societies Meeting)",
+   "o": "Pediatric Academic Societies",
+   "start": "2027-04-30",
+   "end": "2027-05-03",
+   "w": "Minneapolis, USA",
+   "url": "https://www.pas-meeting.org/"
   },
   {
    "s": [
@@ -118,35 +149,174 @@
   },
   {
    "s": [
+    "psychiatry"
+   ],
+   "n": "APA Annual Meeting 2027",
+   "o": "American Psychiatric Association",
+   "start": "2027-05-01",
+   "end": "2027-05-05",
+   "w": "New York, USA",
+   "url": "https://www.psychiatry.org/annualmeeting"
+  },
+  {
+   "s": [
+    "ophthalmology"
+   ],
+   "n": "ARVO Annual Meeting 2027",
+   "o": "Association for Research in Vision and Ophthalmology",
+   "start": "2027-05-02",
+   "end": "2027-05-06",
+   "w": "San Diego, USA",
+   "url": "https://www.arvo.org/annual-meeting/",
+   "note": "Mainly vision research."
+  },
+  {
+   "s": [
+    "pulmonology"
+   ],
+   "n": "ATS 2027 International Conference",
+   "o": "American Thoracic Society",
+   "start": "2027-05-14",
+   "end": "2027-05-19",
+   "w": "New Orleans, USA",
+   "url": "https://conference.thoracic.org/"
+  },
+  {
+   "s": [
+    "gastro"
+   ],
+   "n": "Digestive Disease Week (DDW) 2027",
+   "o": "AGA, AASLD, ASGE and SSAT",
+   "start": "2027-05-15",
+   "end": "2027-05-18",
+   "w": "Washington, DC, USA",
+   "url": "https://ddw.org/"
+  },
+  {
+   "s": [
+    "orthopedics"
+   ],
+   "n": "EFORT Annual Congress 2027",
+   "o": "European Federation of National Associations of Orthopaedics and Traumatology",
+   "start": "2027-05-19",
+   "end": "2027-05-21",
+   "w": "Athens, Greece",
+   "url": "https://congress.efort.org/",
+   "note": "The 28th EFORT congress; registration desk opens on 18 May."
+  },
+  {
+   "s": [
+    "geriatrics"
+   ],
+   "n": "AGS 2027 Annual Scientific Meeting",
+   "o": "American Geriatrics Society",
+   "start": "2027-05-20",
+   "end": "2027-05-22",
+   "w": "Atlanta, USA",
+   "url": "https://www.meeting.americangeriatrics.org/",
+   "note": "Pre-conference day on 19 May."
+  },
+  {
+   "s": [
+    "urology"
+   ],
+   "n": "AUA2027 Annual Meeting",
+   "o": "American Urological Association",
+   "start": "2027-05-21",
+   "end": "2027-05-24",
+   "w": "San Diego, USA",
+   "url": "https://www.auanet.org/AUA2027"
+  },
+  {
+   "s": [
+    "obgyn"
+   ],
+   "n": "ACOG Annual Clinical & Scientific Meeting 2027",
+   "o": "American College of Obstetricians and Gynecologists",
+   "start": "2027-05-21",
+   "end": "2027-05-23",
+   "w": "Los Angeles, USA",
+   "url": "https://annualmeeting.acog.org/"
+  },
+  {
+   "s": [
+    "anesthesiology"
+   ],
+   "n": "Euroanaesthesia 2027",
+   "o": "European Society of Anaesthesiology and Intensive Care",
+   "start": "2027-05-29",
+   "end": "2027-05-31",
+   "w": "Copenhagen, Denmark",
+   "url": "https://euroanaesthesia.org/2027/"
+  },
+  {
+   "s": [
+    "pediatrics",
     "infectious"
    ],
-   "n": "ESCMID Global 2027",
-   "o": "European Society of Clinical Microbiology and Infectious Diseases",
-   "start": "2027-04-09",
-   "end": "2027-04-13",
-   "w": "Stockholm, Sweden"
+   "n": "ESPID 2027 (45th Annual Meeting)",
+   "o": "European Society for Paediatric Infectious Diseases",
+   "start": "2027-05-31",
+   "end": "2027-06-04",
+   "w": "Berlin, Germany (and online)",
+   "url": "https://espidmeeting.org/"
   },
   {
    "s": [
-    "endocrinology"
+    "nephrology"
    ],
-   "n": "ADA 87th Scientific Sessions",
-   "o": "American Diabetes Association",
-   "start": "2027-06-18",
-   "end": "2027-06-21",
-   "w": "Washington, DC, USA",
-   "url": "https://professional.diabetes.org/scientific-sessions"
+   "n": "64th ERA Congress",
+   "o": "European Renal Association",
+   "start": "2027-06-03",
+   "end": "2027-06-06",
+   "w": "Rotterdam, Netherlands (and online)",
+   "url": "https://www.era-online.org/"
   },
   {
    "s": [
-    "endocrinology"
+    "oncology"
    ],
-   "n": "EASD Annual Meeting 2027",
-   "o": "European Association for the Study of Diabetes",
-   "start": "2027-09-20",
-   "end": "2027-09-24",
-   "w": "Budapest, Hungary",
-   "url": "https://www.easd.org/annual-meeting/easd-2027/"
+   "n": "ASCO Annual Meeting 2027",
+   "o": "American Society of Clinical Oncology",
+   "start": "2027-06-04",
+   "end": "2027-06-08",
+   "w": "Chicago, USA",
+   "url": "https://www.asco.org/annual-meeting",
+   "note": "The main meeting for clinical cancer research."
+  },
+  {
+   "s": [
+    "rheumatology"
+   ],
+   "n": "EULAR 2027 Congress",
+   "o": "European Alliance of Associations for Rheumatology",
+   "start": "2027-06-09",
+   "end": "2027-06-12",
+   "w": "Berlin, Germany",
+   "url": "https://congress.eular.org/",
+   "note": "EULAR’s 80th anniversary congress."
+  },
+  {
+   "s": [
+    "hematology"
+   ],
+   "n": "EHA 2027 Congress",
+   "o": "European Hematology Association",
+   "start": "2027-06-10",
+   "end": "2027-06-13",
+   "w": "Barcelona, Spain",
+   "url": "https://ehaweb.org/connect-network/eha2027-congress"
+  },
+  {
+   "s": [
+    "allimm"
+   ],
+   "n": "EAACI Congress 2027",
+   "o": "European Academy of Allergy and Clinical Immunology",
+   "start": "2027-06-11",
+   "end": "2027-06-14",
+   "w": "Helsinki, Finland",
+   "url": "https://eaaci.org/eaaci-congress-2027/"
   },
   {
    "s": [
@@ -162,6 +332,96 @@
   },
   {
    "s": [
+    "endocrinology"
+   ],
+   "n": "ADA 87th Scientific Sessions",
+   "o": "American Diabetes Association",
+   "start": "2027-06-18",
+   "end": "2027-06-21",
+   "w": "Washington, DC, USA",
+   "url": "https://professional.diabetes.org/scientific-sessions"
+  },
+  {
+   "s": [
+    "obgyn"
+   ],
+   "n": "ESHRE 2027 (43rd Annual Meeting)",
+   "o": "European Society of Human Reproduction and Embryology",
+   "start": "2027-07-04",
+   "end": "2027-07-07",
+   "w": "Stockholm, Sweden",
+   "url": "https://www.eshre.eu/en/ESHRE2027",
+   "note": "Mainly reproductive medicine and embryology."
+  },
+  {
+   "s": [
+    "cardiology"
+   ],
+   "n": "ESC Congress 2027",
+   "o": "European Society of Cardiology",
+   "start": "2027-08-27",
+   "end": "2027-08-30",
+   "w": "Milan, Italy",
+   "url": "https://www.escardio.org/events/congresses/esc-congress/future-destinations/"
+  },
+  {
+   "s": [
+    "oncology",
+    "pulmonology"
+   ],
+   "n": "World Conference on Lung Cancer 2027",
+   "o": "IASLC",
+   "start": "2027-09-11",
+   "end": "2027-09-14",
+   "w": "Denver, USA",
+   "url": "https://www.iaslc.org/meetings-webinars/2027-world-conference-lung-cancer"
+  },
+  {
+   "s": [
+    "pulmonology"
+   ],
+   "n": "ERS Congress 2027",
+   "o": "European Respiratory Society",
+   "start": "2027-09-11",
+   "end": "2027-09-14",
+   "w": "Milan, Italy",
+   "url": "https://www.ersnet.org/congress-and-events/congress/"
+  },
+  {
+   "s": [
+    "oncology"
+   ],
+   "n": "ESMO Congress 2027",
+   "o": "European Society for Medical Oncology",
+   "start": "2027-09-17",
+   "end": "2027-09-21",
+   "w": "Barcelona, Spain",
+   "url": "https://www.esmo.org/meeting-calendar/esmo-congress-2027"
+  },
+  {
+   "s": [
+    "ent"
+   ],
+   "n": "AAO-HNSF 2027 Annual Meeting & OTO EXPO",
+   "o": "American Academy of Otolaryngology–Head and Neck Surgery Foundation",
+   "start": "2027-09-18",
+   "end": "2027-09-21",
+   "w": "New Orleans, USA",
+   "url": "https://www.entnet.org/annual-meeting"
+  },
+  {
+   "s": [
+    "endocrinology"
+   ],
+   "n": "EASD Annual Meeting 2027",
+   "o": "European Association for the Study of Diabetes",
+   "start": "2027-09-20",
+   "end": "2027-09-24",
+   "w": "Budapest, Hungary",
+   "url": "https://www.easd.org/annual-meeting/easd-2027/"
+  },
+  {
+   "s": [
     "dermatology"
    ],
    "n": "EADV Congress 2027",
@@ -173,16 +433,315 @@
   },
   {
    "s": [
+    "psychiatry"
+   ],
+   "n": "40th ECNP Congress",
+   "o": "European College of Neuropsychopharmacology",
+   "start": "2027-09-25",
+   "end": "2027-09-28",
+   "w": "Barcelona, Spain",
+   "url": "https://www.ecnp.eu/ecnpcongress/congresses"
+  },
+  {
+   "s": [
+    "ophthalmology"
+   ],
+   "n": "ESCRS Congress 2027",
+   "o": "European Society of Cataract and Refractive Surgeons",
+   "start": "2027-10-15",
+   "end": "2027-10-19",
+   "w": "Madrid, Spain",
+   "url": "https://congress.escrs.org/"
+  },
+  {
+   "s": [
+    "anesthesiology"
+   ],
+   "n": "ANESTHESIOLOGY 2027",
+   "o": "American Society of Anesthesiologists",
+   "start": "2027-10-15",
+   "end": "2027-10-19",
+   "w": "Boston, USA",
+   "url": "https://www.asahq.org/annualmeeting"
+  },
+  {
+   "s": [
+    "emergency"
+   ],
+   "n": "EUSEM 2027 European Emergency Medicine Congress",
+   "o": "European Society for Emergency Medicine",
+   "start": "2027-10-16",
+   "end": "2027-10-20",
+   "w": "Helsinki, Finland",
+   "url": "https://eusemcongress.org/",
+   "note": "Pre-courses on 16–17 October."
+  },
+  {
+   "s": [
+    "surgery"
+   ],
+   "n": "ACS Clinical Congress 2027",
+   "o": "American College of Surgeons",
+   "start": "2027-10-16",
+   "end": "2027-10-19",
+   "w": "San Diego, USA",
+   "url": "https://www.facs.org/clincon2027/"
+  },
+  {
+   "s": [
+    "gastro"
+   ],
+   "n": "UEG Week 2027",
+   "o": "United European Gastroenterology",
+   "start": "2027-10-16",
+   "end": "2027-10-19",
+   "w": "Copenhagen, Denmark (and online)",
+   "url": "https://ueg.eu/week"
+  },
+  {
+   "s": [
+    "emergency"
+   ],
+   "n": "ACEP27 Scientific Assembly",
+   "o": "American College of Emergency Physicians",
+   "start": "2027-10-25",
+   "end": "2027-10-28",
+   "w": "Boston, USA",
+   "url": "https://www.acep.org/sa"
+  },
+  {
+   "s": [
+    "nephrology"
+   ],
+   "n": "ASN Kidney Week 2027",
+   "o": "American Society of Nephrology",
+   "start": "2027-10-27",
+   "end": "2027-10-31",
+   "w": "San Diego, USA",
+   "url": "https://www.asn-online.org/education/kidneyweek/",
+   "note": "Early programs on 27 October; the main meeting runs 28–31 October."
+  },
+  {
+   "s": [
+    "rheumatology"
+   ],
+   "n": "ACR Convergence 2027",
+   "o": "American College of Rheumatology",
+   "start": "2027-10-29",
+   "end": "2027-11-03",
+   "w": "San Francisco, USA",
+   "url": "https://rheumatology.org/meetings/acr-convergence/"
+  },
+  {
+   "s": [
+    "cardiology"
+   ],
+   "n": "AHA Scientific Sessions 2027",
+   "o": "American Heart Association",
+   "start": "2027-11-05",
+   "end": "2027-11-08",
+   "w": "Boston, USA",
+   "url": "https://exhibitatsessions.org/scientific-sessions/future-meetings/"
+  },
+  {
+   "s": [
+    "ophthalmology"
+   ],
+   "n": "AAO 2027",
+   "o": "American Academy of Ophthalmology",
+   "start": "2027-11-12",
+   "end": "2027-11-15",
+   "w": "Las Vegas, USA",
+   "url": "https://www.aao.org/annual-meeting",
+   "note": "Subspecialty Day is on 12–13 November and the Expo on 13–15 November."
+  },
+  {
+   "s": [
     "radiology"
    ],
-   "n": "RSNA 2026 Annual Meeting",
+   "n": "RSNA 2027 Annual Meeting",
    "o": "Radiological Society of North America",
-   "start": "2026-11-29",
-   "end": "2026-12-03",
-   "w": "Chicago, USA"
+   "start": "2027-11-14",
+   "end": "2027-11-18",
+   "w": "Chicago, USA",
+   "url": "https://www.rsna.org/annual-meeting",
+   "note": "Two weeks earlier than usual: it ends the week before US Thanksgiving."
   }
  ],
  "guidelines": [
+  {
+   "s": [
+    "endocrinology"
+   ],
+   "t": "ADA Standards of Care in Diabetes—2027",
+   "o": "American Diabetes Association",
+   "d": "2026-12-14",
+   "chg": [
+    "Continuous glucose monitoring can be considered from diagnosis, and its use widens depending on the person’s glucose-lowering treatment. A CGM-derived glucose management indicator can stand in for A1C when A1C is unavailable or unreliable.",
+    "Automated insulin delivery guidance now covers type 1 diabetes, selected people with type 2 diabetes, and pregnancy, where CGM can also continue.",
+    "Cardiovascular and lipid advice uses the PREVENT risk equations, lipoprotein(a) and apolipoprotein B, with individualized lipid-lowering treatment.",
+    "Kidney disease: earlier SGLT2 inhibitor use, and access to CGM and automated insulin delivery for people with CKD, including those on dialysis.",
+    "Obesity: an initial weight-loss goal of 5–7%, and a preference for GLP-1 receptor agonist-based drugs for their heart, kidney and metabolic benefits.",
+    "New and expanded MASH guidance covering fibrosis risk assessment, resmetirom treatment and monitoring the response.",
+    "Also: malnutrition-related diabetes is recognized as a distinct type, once-weekly insulins are included as an option, and psychosocial screening is wider (anxiety, depression, sleep, fear of hypoglycemia, disordered eating)."
+   ],
+   "url": "https://diabetes.org/newsroom/press-releases/american-diabetes-association-releases-standards-care-diabetes-2027",
+   "src": "ADA press release"
+  },
+  {
+   "s": [
+    "hematology",
+    "oncology"
+   ],
+   "t": "2027 ELN recommendations for the diagnosis and management of acute myeloid leukemia in adults",
+   "o": "European LeukemiaNet",
+   "d": "2026-12-04",
+   "chg": [
+    "The new ELN edition for AML in adults, published online in Blood on 4 December 2026.",
+    "Incorporates advances in disease classification, molecular diagnostics, genetic risk stratification, response assessment and treatment.",
+    "Read the document for the exact changes; the full text is not free to everyone."
+   ],
+   "url": "https://ashpublications.org/blood/article-lookup/doi/10.1182/blood.2026036780",
+   "src": "Blood (ASH)",
+   "doi": "10.1182/blood.2026036780"
+  },
+  {
+   "s": [
+    "pulmonology"
+   ],
+   "t": "GOLD 2027 report (COPD)",
+   "o": "Global Initiative for Chronic Obstructive Lung Disease",
+   "d": "2026-11",
+   "chg": [
+    "Adds a section with GINA on the global challenges shared by COPD and asthma.",
+    "Refines the definitions of early, mild, young-person and pre-COPD. “Early COPD” should not be used as a clinical label, and “mild COPD” only describes the degree of airflow limitation.",
+    "Revises the sections on CT scanning and on cardiovascular disease in COPD.",
+    "For GOLD group A, initial treatment changes from any bronchodilator to a long-acting antimuscarinic (LAMA)."
+   ],
+   "url": "https://goldcopd.org/wp-content/uploads/2026/11/KEY-CHANGES-GOLD-2027-13Nov2026.pdf",
+   "src": "GOLD key-changes summary",
+   "pdf": "https://goldcopd.org/wp-content/uploads/2026/11/KEY-CHANGES-GOLD-2027-13Nov2026.pdf",
+   "rl": "Read the key changes"
+  },
+  {
+   "s": [
+    "gastro"
+   ],
+   "t": "AGA/AASLD guideline on the diagnosis and management of primary biliary cholangitis (PBC)",
+   "o": "American Gastroenterological Association and AASLD",
+   "d": "2026-10-16",
+   "chg": [
+    "The first joint guideline to focus on medications for PBC, with six recommendations. It complements AASLD’s broader 2018 and 2021 guidance.",
+    "Only first-line ursodeoxycholic acid for treatment-naive patients gets a strong recommendation; the rest range from moderate to very low certainty.",
+    "Patients who do not respond adequately to UDCA after 6–12 months, or cannot tolerate it, should get second-line therapy with a PPAR agonist. Newer drugs may also help refractory disease or severe itching, and obeticholic acid has been removed from use.",
+    "Recommends risk stratification using liver stiffness measurement, to tailor treatment over time."
+   ],
+   "url": "https://www.aasld.org/aasld-and-aga-offer-first-medication-focused-guideline-treating-pbc",
+   "src": "AASLD news release"
+  },
+  {
+   "s": [
+    "obgyn",
+    "endocrinology"
+   ],
+   "t": "ACOG Clinical Practice Guideline No. 13: menopause-related vasomotor, sleep and mood symptoms",
+   "o": "American College of Obstetricians and Gynecologists",
+   "d": "2026-10-15",
+   "chg": [
+    "Replaces Practice Bulletin No. 141 from 2014 and is ACOG’s most comprehensive menopause guidance so far, covering hormonal, non-hormonal and non-drug options.",
+    "Menopausal hormone therapy: estrogen plus a progestogen when the uterus is present, estrogen alone when endometrial protection is not needed. It notes the FDA’s 2025 recommendation to remove the boxed warnings from hormone therapy labels.",
+    "Non-hormonal options include neurokinin receptor antagonists and SSRIs/SNRIs. Clonidine is not recommended as a main treatment.",
+    "Evidence does not support the safety or benefit of phytoestrogens such as soy isoflavones, or of herbal supplements."
+   ],
+   "url": "https://www.acog.org/news/2026/10/acog-expands-recommendations-for-management-of-menopause-symptoms/",
+   "src": "ACOG news release"
+  },
+  {
+   "s": [
+    "ent"
+   ],
+   "t": "AAO-HNSF Clinical Practice Guideline: Tinnitus (Update)",
+   "o": "American Academy of Otolaryngology–Head and Neck Surgery Foundation",
+   "d": "2026-10-12",
+   "chg": [
+    "Replaces the 2014 guideline, with 16 key action statements for adults whose tinnitus is persistent (six months or longer) and bothersome.",
+    "Every patient should have a comprehensive hearing evaluation, and clinicians should ask directly about emotional distress and thoughts of self-harm.",
+    "Recommends against routinely using medicines, dietary supplements or repetitive transcranial magnetic stimulation.",
+    "Supports cognitive behavioral therapy, hearing aids and sound enrichment, and adds new statements on somatosensory tinnitus, cochlear implant evaluation, bimodal neuromodulation and follow-up."
+   ],
+   "url": "https://bulletin.entnet.org/article/updated-guideline-supports-a-personalized-evidence-based-approach-to-tinnitus/",
+   "src": "AAO-HNS Bulletin",
+   "doi": "10.1002/ohn.70417"
+  },
+  {
+   "s": [
+    "gastro",
+    "internal"
+   ],
+   "t": "2026 ACG clinical guideline: preventive care for patients with cirrhosis",
+   "o": "American College of Gastroenterology",
+   "d": "2026-10",
+   "chg": [
+    "18 recommendations and six key concept statements, aimed at making preventive care uniform for people with cirrhosis.",
+    "Covers preventing cirrhosis-specific complications, preventing infection (including antibiotic prophylaxis), lifestyle factors and conditions not related to the liver.",
+    "Suggests screening for alcohol use disorder with a validated tool at every clinical encounter, especially during deterioration or decompensation.",
+    "Most recommendations rest on low-certainty evidence, which the authors say should not hide their clinical value."
+   ],
+   "url": "https://news.gastro.org/issues/2026/october-2026/acg-guideline-sets-18-preventive-care-recommendations-for-cirrhosis/",
+   "src": "GI & Hepatology News"
+  },
+  {
+   "s": [
+    "pediatrics",
+    "infectious",
+    "urology",
+    "nephrology"
+   ],
+   "t": "AAP Clinical Practice Guideline: urinary tract infection in children from 8 days to 5 years",
+   "o": "American Academy of Pediatrics",
+   "d": "2026-09-28",
+   "chg": [
+    "The first update since 2011 (the older guideline was retired in 2021 because it used race as a biological risk factor, and race is not a risk factor in the new one). The age range is wider: 8 days to 5 years.",
+    "A shorter antibiotic course is preferred for most children: 7 days or less.",
+    "Evaluate for a possible UTI within 72 hours in children aged 2 months to 5 years who have fever without a clear cause or urinary symptoms.",
+    "More attention to constipation and bladder-bowel dysfunction as causes of recurrent UTIs, clearer advice on when to refer to a specialist, and decisions made through shared decision-making."
+   ],
+   "url": "https://www.healthychildren.org/English/news/Pages/aap-updates-guidance-on-urinary-tract-infections-(utis)-in-young-children.aspx",
+   "src": "AAP news release"
+  },
+  {
+   "s": [
+    "rheumatology",
+    "orthopedics"
+   ],
+   "t": "ACR 2026 guideline for osteoarthritis of the knee, hip and hand",
+   "o": "American College of Rheumatology",
+   "d": "2026-09",
+   "chg": [
+    "Updated recommendations for osteoarthritis of the knee, hip and hand, with treatment tailored to each person’s symptoms, health, lifestyle and goals.",
+    "Adds a conditional recommendation for GLP-1 receptor agonists in some people with knee osteoarthritis who could benefit from weight loss.",
+    "Adds a conditional recommendation for methotrexate in erosive hand osteoarthritis."
+   ],
+   "url": "https://rheumatology.org/the-rheum-advocate-september-24-2026/",
+   "src": "ACR newsletter"
+  },
+  {
+   "s": [
+    "neurology"
+   ],
+   "t": "AAN/AHS practice guideline: pharmacologic treatment for migraine prevention in adults",
+   "o": "American Academy of Neurology and American Headache Society",
+   "d": "2026-08-31",
+   "chg": [
+    "Replaces the 2012 guideline. Based on a systematic review of more than 200 randomized trials published up to June 2024, with the confidence in the evidence stated for each drug.",
+    "Includes newer preventive classes such as CGRP-targeted treatments, alongside older drugs (some antidepressants and blood pressure medicines help both migraine and a coexisting condition).",
+    "Suggests offering preventive treatment to people with 4 or more migraine days a month, or 4 or more moderate-to-severe headache days, or whose migraine affects their ability to function.",
+    "Gives advice for special situations (fibromyalgia, obesity, hypertension, older adults), on how soon to judge whether a drug is working, and on stopping it."
+   ],
+   "url": "https://www.aan.com/PressRoom/Home/PressRelease/5361",
+   "src": "AAN press release",
+   "doi": "10.1212/WNL.0000000000214881"
+  },
   {
    "s": [
     "cardiology"
@@ -199,6 +758,23 @@
    "url": "https://www.escardio.org/news/press/press-releases/major-changes-made-to-the-esc-guidelines-on-heart-failure/",
    "src": "ESC press release",
    "doi": "10.1093/eurheartj/ehag100"
+  },
+  {
+   "s": [
+    "obgyn",
+    "oncology",
+    "surgery"
+   ],
+   "t": "ACOG clinical practice update: opportunistic salpingectomy to prevent ovarian cancer",
+   "o": "American College of Obstetricians and Gynecologists",
+   "d": "2026-08-25",
+   "chg": [
+    "Strengthens the advice to routinely perform bilateral salpingectomy at hysterectomy, after shared decision-making, to lower lifetime ovarian cancer risk.",
+    "Extends it to other abdominopelvic operations, so patients can have the option without a separate surgery.",
+    "Changes the earlier position that the route of surgery should not be altered to allow salpingectomy: clinicians should now consider whether salpingectomy can be done successfully."
+   ],
+   "url": "https://www.contemporaryobgyn.net/view/acog-clinical-update-salpingectomy-hysterectomy-ovarian-cancer-prevention",
+   "src": "Contemporary OB/GYN"
   },
   {
    "s": [
@@ -250,6 +826,174 @@
   },
   {
    "s": [
+    "infectious",
+    "internal"
+   ],
+   "t": "IDSA 2026 guidance on the treatment of antimicrobial-resistant gram-negative infections",
+   "o": "Infectious Diseases Society of America",
+   "d": "2026-08",
+   "chg": [
+    "Every question was revised from the 2024 version. The guidance focuses on preferred versus alternative treatments, switching to oral therapy and treatment duration.",
+    "Explains where newer agents such as pivmecillinam and intravenous fosfomycin fit.",
+    "IDSA plans to update it every one to two years. It reflects US resistance patterns, tests and available antibiotics."
+   ],
+   "url": "https://www.healio.com/news/infectious-disease/20260826/idsa-updates-guidance-on-resistant-gramnegative-infections",
+   "src": "Healio"
+  },
+  {
+   "s": [
+    "orthopedics"
+   ],
+   "t": "AAOS 2026 Clinical Practice Guideline for the Management of Ankle Osteoarthritis",
+   "o": "American Academy of Orthopaedic Surgeons",
+   "d": "2026-07-02",
+   "chg": [
+    "The first AAOS guideline on ankle osteoarthritis, a topic it had not covered before. Ankle OA mostly affects younger, working-age people, usually after an injury.",
+    "Because evidence is thin it has only two evidence-based recommendations: against intra-articular platelet-rich plasma, and against intra-articular hyaluronic acid given without a corticosteroid.",
+    "Adds 11 consensus options and one limited-strength option for areas with little or no evidence, for example that a corticosteroid injection may give short-term relief.",
+    "Identifies where more research is needed."
+   ],
+   "url": "https://www.aaos.org/aaos-home/newsroom/press-releases/aaos-releases-clinical-practice-guideline-for-management-of-ankle-osteoarthritis/",
+   "src": "AAOS press release"
+  },
+  {
+   "s": [
+    "infectious",
+    "internal"
+   ],
+   "t": "IDSA/ESCMID 2026 consensus statements on Staphylococcus aureus bacteremia",
+   "o": "Infectious Diseases Society of America and ESCMID",
+   "d": "2026-07",
+   "chg": [
+    "20 consensus statements answering seven clinical questions on risk stratification, diagnostic work-up and management in adults and children; the first of an expected series.",
+    "Says the old split into “complicated” and “uncomplicated” bacteremia is not enough to guide care: work-up and treatment should follow ongoing reassessment of how the disease evolves.",
+    "Transesophageal echocardiography should depend on how good and interpretable the transthoracic study is, other endocarditis risk features, the clinical response and whether it would change management. In children, consider it if the transthoracic study is negative or unclear and suspicion is high.",
+    "For finding other infection foci: whole-body imaging such as FDG-PET/CT, or a combination of targeted imaging."
+   ],
+   "url": "https://www.idsociety.org/practice-guideline/staphylococcus-aureus-bacteremia/",
+   "src": "IDSA"
+  },
+  {
+   "s": [
+    "rheumatology",
+    "pediatrics"
+   ],
+   "t": "ACR 2026 guideline for juvenile idiopathic arthritis",
+   "o": "American College of Rheumatology",
+   "d": "2026-05-13",
+   "chg": [
+    "Updated recommendations for treating and managing juvenile idiopathic arthritis.",
+    "Favors early and aggressive treatment, and argues against waiting when a child is not doing well.",
+    "The full recommendations and evidence papers are on the ACR guideline page."
+   ],
+   "url": "https://rheumatology.org/press-releases/the-american-college-of-rheumatology-releases-updated-guidelines-for-treatment-of-juvenile-idiopathic-arthritis",
+   "src": "ACR press release"
+  },
+  {
+   "s": [
+    "pulmonology"
+   ],
+   "t": "GINA 2026 Strategy Report (asthma)",
+   "o": "Global Initiative for Asthma",
+   "d": "2026-05",
+   "chg": [
+    "Wider options for anti-inflammatory reliever (AIR) therapy in adults and children, in place of relying on short-acting relievers alone.",
+    "Revised guidance on severe asthma, including how to choose between biologic treatments.",
+    "Substantial updates to the management of acute asthma attacks, with separate advice for adults and children.",
+    "A short open-access executive summary of the key changes was published in October 2026."
+   ],
+   "url": "https://ginasthma.org/2026-gina-strategy-report-executive-summary-published/",
+   "src": "GINA announcement",
+   "doi": "10.1183/13993003.02304-2026",
+   "rl": "Read the key changes"
+  },
+  {
+   "s": [
+    "dermatology",
+    "pediatrics",
+    "allimm"
+   ],
+   "t": "AAD guidelines of care for atopic dermatitis in children and adolescents",
+   "o": "American Academy of Dermatology",
+   "d": "2026-04-07",
+   "chg": [
+    "The first AAD guidelines dedicated to children under 18, replacing reliance on adult data. They cover prevention and management and were published in the Journal of the American Academy of Dermatology.",
+    "More than 25 graded recommendations on topical therapy, phototherapy and systemic therapy, reflecting the pediatric approvals made since 2014. Daily moisturizing remains the foundation of care.",
+    "Strong recommendation against systemic corticosteroids. Conditional recommendations cover bathing followed by a moisturizer, wet wrap therapy and phototherapy.",
+    "A companion prevention paper (30 April 2026) found insufficient evidence or no benefit for dietary or environmental interventions to prevent atopic dermatitis."
+   ],
+   "url": "https://www.aad.org/news/aad-issues-first-pediatric-atopic-dermatitis-guidelines",
+   "src": "AAD news release",
+   "doi": "10.1016/j.jaad.2026.02.113"
+  },
+  {
+   "s": [
+    "allimm",
+    "infectious"
+   ],
+   "t": "2025 Inborn errors of immunity practice parameter",
+   "o": "Joint Task Force on Practice Parameters (AAAAI, ACAAI, Clinical Immunology Society)",
+   "d": "2026-04",
+   "chg": [
+    "A full practice parameter on diagnosing and managing inborn errors of immunity, published in Annals of Allergy, Asthma & Immunology in April 2026.",
+    "Read the document for the specific recommendations."
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41936423/",
+   "src": "PubMed",
+   "doi": "10.1016/j.anai.2025.10.026"
+  },
+  {
+   "s": [
+    "surgery",
+    "gastro"
+   ],
+   "t": "SAGES guideline on intraoperative imaging of the common bile duct during cholecystectomy",
+   "o": "Society of American Gastrointestinal and Endoscopic Surgeons",
+   "d": "2026-04",
+   "chg": [
+    "Evidence-based guidance on imaging the common bile duct (such as intraoperative cholangiography) during laparoscopic cholecystectomy for benign disease.",
+    "Suggests a shift toward routine intraoperative cholangiography in all patients, based on randomized and observational studies, instead of using it only when stones, unclear anatomy or other concerns arise.",
+    "Stresses ongoing training so surgeons and trainees can interpret the images, and calls for better research on routine versus selective use."
+   ],
+   "url": "https://www.facs.org/for-medical-professionals/news-publications/news-and-articles/acs-brief/april-28-2026-issue/new-guideline-on-cholangiography-during-cholecystectomy-is-released-by-sages/",
+   "src": "ACS Brief"
+  },
+  {
+   "s": [
+    "emergency",
+    "infectious",
+    "internal"
+   ],
+   "t": "Surviving Sepsis Campaign 2026: guidelines for sepsis and septic shock in adults",
+   "o": "Society of Critical Care Medicine and European Society of Intensive Care Medicine",
+   "d": "2026-03-23",
+   "chg": [
+    "The first major update since 2021: 129 statements, 46 of them new or substantially revised, covering care before hospital, in hospital and after discharge.",
+    "Septic shock: antimicrobials immediately, ideally within 1 hour. Possible sepsis without shock: a time-limited rapid work-up, then antimicrobials within 3 hours if infection is still a concern, or defer them when infection is unlikely.",
+    "Resuscitation: at least 30 mL/kg of IV crystalloid in the first 3 hours for hypoperfusion or shock, an initial MAP target of 65 mmHg (60–65 in people aged 65 or over), and peripheral vasopressors without waiting for central access.",
+    "Diagnostic stewardship: suggests clinical assessment alone rather than adding procalcitonin to decide on antimicrobials, and suggests against routine empiric antifungals."
+   ],
+   "url": "https://sccm.org/survivingsepsiscampaign/guidelines-and-resources/surviving-sepsis-campaign-adult-guidelines",
+   "src": "SCCM Surviving Sepsis Campaign"
+  },
+  {
+   "s": [
+    "pediatrics",
+    "gastro"
+   ],
+   "t": "AAP and NASPGHAN Clinical Practice Guideline: diagnosis and management of faltering weight",
+   "o": "American Academy of Pediatrics with NASPGHAN",
+   "d": "2026-03-16",
+   "chg": [
+    "The first clinical guidance on this problem. It replaces the term “failure to thrive” with “faltering weight” and uses z-score cut-offs instead of percentiles to define it.",
+    "Takes a whole-child approach, aims to avoid unnecessary tests, and recognizes that safe, stable, nurturing relationships are part of normal growth.",
+    "Treatment: more calories from food or energy-rich meals, oral nutrition supplements, and therapy for feeding disorders."
+   ],
+   "url": "https://www.healthychildren.org/English/news/Pages/aap-issues-new-guidance-on-faltering-weight-in-children.aspx",
+   "src": "AAP news release"
+  },
+  {
+   "s": [
     "cardiology",
     "endocrinology"
    ],
@@ -266,6 +1010,161 @@
    "url": "https://www.acc.org/About-ACC/Press-Releases/2026/03/13/18/01/ACCAHA-Issue-Updated-Guideline-For-Managing-Lipids-Cholesterol",
    "src": "ACC and AHA press release",
    "doi": "10.1161/CIR.0000000000001423"
+  },
+  {
+   "s": [
+    "rheumatology"
+   ],
+   "t": "EULAR recommendations for rheumatoid arthritis: 2025 update",
+   "o": "European Alliance of Associations for Rheumatology",
+   "d": "2026-03",
+   "chg": [
+    "Streamlined to five overarching principles and nine recommendations, fewer than the 2022 version.",
+    "Drops the extra split by risk factors for a poor outcome once the first treatment strategy has failed, because failure is itself a risk factor.",
+    "After glucocorticoids are stopped and remission is sustained, now prefers continuing the DMARD rather than reducing its dose.",
+    "Still has no formal recommendation for pre-RA, because the evidence is not mature enough."
+   ],
+   "url": "https://doi.org/10.1016/j.ard.2026.01.023",
+   "src": "Annals of the Rheumatic Diseases",
+   "doi": "10.1016/j.ard.2026.01.023"
+  },
+  {
+   "s": [
+    "oncology",
+    "pulmonology"
+   ],
+   "t": "ASCO Living Guideline: therapy for stage IV non-small cell lung cancer without driver alterations (2026.3.0)",
+   "o": "American Society of Clinical Oncology",
+   "d": "2026-02-03",
+   "chg": [
+    "Consolidates all previous updates into one guideline, based on an ongoing systematic review of randomized trials. The latest search (March to October 2025) found six new trials.",
+    "Recommendations were updated for first-line, second-line and later treatment in patients with no driver alteration."
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41632927/",
+   "src": "PubMed",
+   "doi": "10.1200/JCO-25-02825"
+  },
+  {
+   "s": [
+    "ophthalmology"
+   ],
+   "t": "AAO Preferred Practice Patterns 2026: glaucoma and adult eye evaluation",
+   "o": "American Academy of Ophthalmology",
+   "d": "2026-02",
+   "chg": [
+    "Primary open-angle glaucoma (published in print in April 2026): corneal hysteresis becomes a key risk factor and an aid to judging progression, and selective laser trabeculoplasty is endorsed more strongly as first-line treatment.",
+    "Imaging gets more weight: retinal nerve fiber layer and macular ganglion cell analysis at baseline and follow-up, and testing the visual field in clusters to spot fast progressors. Intraocular pressure alone is not enough to screen.",
+    "Adds newer evidence on sustained-release drug delivery, minimally invasive glaucoma surgery and home pressure monitoring, and describes race and ethnicity as social constructs that remain an important risk marker.",
+    "Comprehensive adult medical eye evaluation: exam intervals stay the same, a new subsection covers uncorrected refractive error, and the exam notes pinhole acuity when vision is reduced. Anti-VEGF stays first line for neovascular AMD.",
+    "A primary angle-closure disease update and a glaucoma-suspect update were published at the same time."
+   ],
+   "url": "https://aao.org/about-preferred-practice-patterns",
+   "src": "AAO Preferred Practice Patterns",
+   "doi": "10.1016/j.ophtha.2025.12.029",
+   "rl": "Read the glaucoma guideline"
+  },
+  {
+   "s": [
+    "surgery",
+    "emergency"
+   ],
+   "t": "WSES Jerusalem Guidelines 2025: diagnosis and treatment of acute appendicitis",
+   "o": "World Society of Emergency Surgery",
+   "d": "2026-01-28",
+   "chg": [
+    "35 recommendations across six clinical areas and 19 questions, graded strong or conditional with GRADE.",
+    "Laparoscopic appendectomy remains the standard operation where the expertise and resources exist.",
+    "Appendectomy for uncomplicated appendicitis can be safely delayed for up to 24 hours without more adverse outcomes.",
+    "Recommendations are tailored to specific groups, and the authors say they should be adapted to local resources."
+   ],
+   "url": "https://media.jamanetwork.com/media-releases/10.1001/jamasurg.2025.6218",
+   "src": "JAMA Surgery",
+   "doi": "10.1001/jamasurg.2025.6218"
+  },
+  {
+   "s": [
+    "nephrology",
+    "hematology"
+   ],
+   "t": "KDIGO 2026 Clinical Practice Guideline for the Management of Anemia in CKD",
+   "o": "KDIGO",
+   "d": "2026-01-02",
+   "chg": [
+    "The first update since 2012. Covers diagnosing and evaluating anemia, treating iron deficiency, erythropoiesis-stimulating agents, HIF-PHI drugs and red cell transfusion, in adults and children, including people on dialysis or with a kidney transplant.",
+    "Keeps the WHO hemoglobin cut-offs (under 13 g/dL in men, under 12 in women) and no longer lists vitamin B12 and folate in the routine first work-up.",
+    "Adds recent evidence on intravenous iron and HIF-PHIs, with 49 practice points where trial evidence is thin.",
+    "Stresses avoiding overtreatment and deciding case by case from symptoms, other illnesses, risks and patient preference."
+   ],
+   "url": "https://kdigo.org/kdigo-announces-publication-of-anemia-in-ckd-guideline/",
+   "src": "KDIGO announcement",
+   "doi": "10.1016/j.kint.2025.06.005"
+  },
+  {
+   "s": [
+    "urology",
+    "oncology"
+   ],
+   "t": "EAU Guidelines 2026 updates: prostate cancer and male lower urinary tract symptoms",
+   "o": "European Association of Urology",
+   "d": "2026",
+   "chg": [
+    "Prostate cancer (limited update of 2025): revised advice on MRI before and during biopsy, staging, active surveillance, imaging for biochemical recurrence, and treatment of hormone-sensitive and castration-resistant metastatic disease.",
+    "New for metastatic hormone-sensitive disease: sections on triplet therapy (ADT with chemotherapy, with or without an ARPI) and on ADT plus an ARPI combined with a PARP inhibitor or an AKT inhibitor.",
+    "Also adds a table of validated risk calculators, a section on micro-ultrasound-based biopsy and one on rare aggressive subtypes.",
+    "Non-neurogenic male LUTS: a broader symptom-based approach, updated advice on urodynamics and on beta-3 agonists, aquablation as an increasingly supported option, and a new chapter on detrusor underactivity and underactive bladder."
+   ],
+   "url": "https://uroweb.org/guidelines/prostate-cancer/summary-of-changes",
+   "src": "EAU guidelines office"
+  },
+  {
+   "s": [
+    "urology",
+    "oncology"
+   ],
+   "t": "AUA guidelines published in 2026",
+   "o": "American Urological Association",
+   "d": "2026",
+   "chg": [
+    "A new guideline on lower urinary tract symptoms attributed to benign prostatic hyperplasia.",
+    "An AUA guideline on the medical management of kidney stones, for adults and children.",
+    "A joint AUA/SUO guideline on advanced prostate cancer, from PSA recurrence after local treatment to widespread metastatic disease.",
+    "The AUA site needs a free login, and the AUA does not allow its guideline text to be put into AI tools."
+   ],
+   "url": "https://www.auanet.org/guidelines",
+   "src": "AUA guidelines page"
+  },
+  {
+   "s": [
+    "oncology"
+   ],
+   "t": "ASCO Living Guideline: medical therapy for HR-positive, HER2-negative stage I–III breast cancer (Version 2026.1)",
+   "o": "American Society of Clinical Oncology",
+   "d": "2026",
+   "chg": [
+    "Consolidates recommendations from several earlier ASCO breast cancer guidelines into one resource that is updated as new evidence appears.",
+    "Covers neoadjuvant and adjuvant chemotherapy, endocrine therapy and targeted therapy, including CDK4/6 inhibitors and olaparib.",
+    "Part of ASCO’s expanded Living Guidelines program, which keeps recommendations current without waiting for a full rewrite."
+   ],
+   "url": "https://www.ascopubs.org/guidelines",
+   "src": "ASCO Guidelines"
+  },
+  {
+   "s": [
+    "radiology",
+    "pulmonology",
+    "oncology"
+   ],
+   "t": "ACR Lung-RADS v2026",
+   "o": "American College of Radiology",
+   "d": "2026",
+   "chg": [
+    "The first revision since Lung-RADS v2022, based on more than a decade of lung cancer screening outcomes, published evidence and expert consensus.",
+    "Uses probability-based descriptors, as other ACR RADS systems do, and aligns category wording.",
+    "Tightens measurement: nodule dimensions are recorded in whole millimeters, and growth is defined in a way that allows for scan-to-scan variability.",
+    "Recommends multidisciplinary discussion in specific scenarios. Lung-RADS covers nodules found by screening, while Fleischner guidance covers incidental nodules."
+   ],
+   "url": "https://www.acr.org/News-and-Publications/Media-Center/2026/lung-rads-v2026-advances-lung-cancer-detection",
+   "src": "ACR press release"
   },
   {
    "s": [
@@ -288,21 +1187,18 @@
   },
   {
    "s": [
-    "pulmonology"
+    "anesthesiology"
    ],
-   "t": "GOLD 2027 report (COPD)",
-   "o": "Global Initiative for Chronic Obstructive Lung Disease",
-   "d": "2026-11",
+   "t": "Fifth Consensus Guidelines for the Management of Postoperative Nausea and Vomiting",
+   "o": "Society for Ambulatory Anesthesia and partner societies",
+   "d": "2025-11-14",
    "chg": [
-    "Adds a section with GINA on the global challenges shared by COPD and asthma.",
-    "Refines the definitions of early, mild, young-person and pre-COPD. “Early COPD” should not be used as a clinical label, and “mild COPD” only describes the degree of airflow limitation.",
-    "Revises the sections on CT scanning and on cardiovascular disease in COPD.",
-    "For GOLD group A, initial treatment changes from any bronchodilator to a long-acting antimuscarinic (LAMA)."
+    "The fifth edition of the international PONV consensus guidelines; the executive summary was published in Anesthesia & Analgesia on 14 November 2025.",
+    "Read the document for the risk assessment, prophylaxis and rescue recommendations."
    ],
-   "url": "https://goldcopd.org/wp-content/uploads/2026/11/KEY-CHANGES-GOLD-2027-13Nov2026.pdf",
-   "src": "GOLD key-changes summary",
-   "pdf": "https://goldcopd.org/wp-content/uploads/2026/11/KEY-CHANGES-GOLD-2027-13Nov2026.pdf",
-   "rl": "Read the key changes"
+   "url": "https://doi.org/10.1213/ANE.0000000000007816",
+   "src": "Anesthesia & Analgesia",
+   "doi": "10.1213/ANE.0000000000007816"
   },
   {
    "s": [
@@ -323,22 +1219,114 @@
   },
   {
    "s": [
-    "endocrinology"
+    "psychiatry",
+    "geriatrics",
+    "internal"
    ],
-   "t": "ADA Standards of Care in Diabetes—2027",
-   "o": "American Diabetes Association",
-   "d": "2026-12-14",
+   "t": "APA Practice Guideline for the Prevention and Treatment of Delirium",
+   "o": "American Psychiatric Association",
+   "d": "2025-09-02",
    "chg": [
-    "Continuous glucose monitoring can be considered from diagnosis, and its use widens depending on the person’s glucose-lowering treatment. A CGM-derived glucose management indicator can stand in for A1C when A1C is unavailable or unreliable.",
-    "Automated insulin delivery guidance now covers type 1 diabetes, selected people with type 2 diabetes, and pregnancy, where CGM can also continue.",
-    "Cardiovascular and lipid advice uses the PREVENT risk equations, lipoprotein(a) and apolipoprotein B, with individualized lipid-lowering treatment.",
-    "Kidney disease: earlier SGLT2 inhibitor use, and access to CGM and automated insulin delivery for people with CKD, including those on dialysis.",
-    "Obesity: an initial weight-loss goal of 5–7%, and a preference for GLP-1 receptor agonist-based drugs for their heart, kidney and metabolic benefits.",
-    "New and expanded MASH guidance covering fibrosis risk assessment, resmetirom treatment and monitoring the response.",
-    "Also: malnutrition-related diabetes is recognized as a distinct type, once-weekly insulins are included as an option, and psychosocial screening is wider (anxiety, depression, sleep, fear of hypoglycemia, disordered eating)."
+    "The first update since 1999: 12 clinical recommendations and 3 suggestions, graded by the strength of the evidence.",
+    "Written for any clinician who meets patients with delirium, with the emphasis on prevention and on better detection and care quality.",
+    "Delirium is common in hospital: about 23% of adults on medical units, 31% in ICUs and 75% of ventilated ICU patients."
    ],
-   "url": "https://diabetes.org/newsroom/press-releases/american-diabetes-association-releases-standards-care-diabetes-2027",
-   "src": "ADA press release"
+   "url": "https://www.psychiatry.org/News-room/News-Releases/APA-Published-Updated-Guideline-for-Delirium",
+   "src": "APA news release"
+  },
+  {
+   "s": [
+    "anesthesiology",
+    "endocrinology",
+    "surgery"
+   ],
+   "t": "2025 ADS/ANZCA/GESA/NACOS recommendations on peri-procedural GLP-1 and GLP-1/GIP receptor agonists",
+   "o": "Australian Diabetes Society, ANZCA, GESA and NACOS",
+   "d": "2025-08-14",
+   "chg": [
+    "Every patient should be asked about GLP-1 and dual GLP-1/GIP receptor agonist use before sedation or anaesthesia.",
+    "Updates the 2024 Australian and New Zealand guidance and is consistent with 2024–2025 multi-society guidance from the US and UK.",
+    "Continue the drug in most patients, with a 24-hour clear-fluid diet before the procedure and then the standard 6-hour fast.",
+    "Exists because these drugs slow gastric emptying, and earlier societies gave differing advice on holding them."
+   ],
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12420935",
+   "src": "Anaesthesia and Intensive Care",
+   "pmc": "PMC12420935",
+   "doi": "10.1177/0310057X251355288"
+  },
+  {
+   "s": [
+    "internal",
+    "cardiology",
+    "nephrology"
+   ],
+   "t": "2025 AHA/ACC guideline for the prevention, detection, evaluation and management of high blood pressure in adults",
+   "o": "American Heart Association, American College of Cardiology and 11 other organizations",
+   "d": "2025-08-14",
+   "chg": [
+    "Replaces the 2017 guideline and keeps its blood pressure categories and the treatment goal of under 130/80 mm Hg.",
+    "Uses the race-free PREVENT risk calculator instead of the pooled cohort equations. Medication is started earlier in stage 1 hypertension when 10-year risk is 7.5% or higher, or when blood pressure stays at 130/80 or above after 3–6 months of lifestyle change.",
+    "Stage 2 hypertension (140/90 or above): start two drugs together, preferably as a single pill. It suggests considering GLP-1 drugs in some people with overweight or obesity.",
+    "Testing: urine albumin-to-creatinine ratio for everyone with hypertension, and broader screening for primary aldosteronism, including resistant hypertension whatever the potassium.",
+    "Adds early treatment to protect brain health, team-based care and home monitoring (not smartwatch-type cuffless devices), and new advice on blood pressure before, during and after pregnancy."
+   ],
+   "url": "https://newsroom.heart.org/news/new-high-blood-pressure-guideline-emphasizes-prevention-early-treatment-to-reduce-cvd-risk",
+   "src": "AHA news release"
+  },
+  {
+   "s": [
+    "ent",
+    "allimm"
+   ],
+   "t": "AAO-HNSF Clinical Practice Guideline: Adult Sinusitis (Update)",
+   "o": "American Academy of Otolaryngology–Head and Neck Surgery Foundation",
+   "d": "2025-08",
+   "chg": [
+    "14 recommendations on diagnosing adult rhinosinusitis accurately and on when to use extra tests such as nasal endoscopy, CT, and allergy or immune testing.",
+    "Guidance on the judicious use of systemic and topical treatment.",
+    "Stresses spotting conditions that change management: asthma, cystic fibrosis, immune compromise and ciliary dyskinesia.",
+    "The update was needed because of new trials and systematic reviews, and to add consumer input missing from the first guideline."
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40742114/",
+   "src": "PubMed",
+   "doi": "10.1002/ohn.1344"
+  },
+  {
+   "s": [
+    "geriatrics",
+    "internal",
+    "psychiatry"
+   ],
+   "t": "Alternative treatments to selected medications in the 2023 AGS Beers Criteria",
+   "o": "American Geriatrics Society",
+   "d": "2025-08",
+   "chg": [
+    "A companion to the 2023 Beers Criteria that says what to use instead: safer drugs and non-drug options for the medicines the criteria advise avoiding in older adults.",
+    "Prepared by 19 experts in eight workgroups: insomnia and anxiety, allergy and itching, cardiovascular and anticoagulation, pain, delirium and dementia, diabetes, gastrointestinal, and genitourinary problems.",
+    "Organized in tables by symptom or diagnosis for use during a visit, with strong emphasis on non-pharmacologic treatment.",
+    "New: decision aids, deprescribing handouts and lifestyle-change support for patients and caregivers."
+   ],
+   "url": "https://doi.org/10.1111/jgs.19500",
+   "src": "Journal of the American Geriatrics Society",
+   "doi": "10.1111/jgs.19500"
+  },
+  {
+   "s": [
+    "allimm",
+    "pediatrics"
+   ],
+   "t": "EAACI guidelines on the management of IgE-mediated food allergy",
+   "o": "European Academy of Allergy and Clinical Immunology",
+   "d": "2025-01",
+   "chg": [
+    "After the diagnosis is confirmed: allergen avoidance, dietary advice (ideally with a specialist dietitian), a written treatment plan and education on recognizing and treating reactions.",
+    "Omalizumab is suggested for IgE-mediated food allergy in children from age 1 and in adults.",
+    "Oral allergen immunotherapy is recommended for children and adolescents with peanut allergy.",
+    "Calls for more research on treatments that change the course of the disease."
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39473345/",
+   "src": "PubMed",
+   "doi": "10.1111/all.16345"
   }
  ]
 }
