@@ -107,3 +107,7 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 - **Dates:** a guideline `d` can now be a year only (`"2026"`) when the exact month is not known.
 - **AI:** a **Share to app…** button (where the phone or browser offers sharing) sends the full prompt to any AI app you have installed, and **Settings > AI helper > Other** works with any OpenAI-compatible service (for example OpenRouter or Groq) using its address, a key and a model name.
 
+
+
+## 0.11
+Loading state instead of sample data; scroll lock behind menus; phone width fix; tab strip; specialty list in alphabetical columns; page transitions.
