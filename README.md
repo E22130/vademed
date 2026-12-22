@@ -50,7 +50,7 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 ## Version 0.6: meetings and guidelines (stage 6)
 - **Meetings and guidelines** page, plus a "Coming up" and "Guideline updates" panel on every specialty page.
 - The content lives in `data/guidelines.json`, which I checked by hand on 16 Dec 2026 against society pages and press releases. It is not updated automatically. To add or fix something, open the file in your repository, click the pencil icon, edit, and commit. Each meeting has `s` (specialty ids), `n` (name), `o` (organizer), `start`, `end` (YYYY-MM-DD), `w` (place) and optional `url` and `note`. Each guideline has `s`, `t` (title), `o`, `d` (YYYY-MM-DD or YYYY-MM), `chg` (a list of "what changed" bullets in your own words), `url` and `src`.
-- Right now the checked meeting dates cover cardiology, oncology, hematology, neurology, infectious disease, endocrinology, gastroenterology (liver), dermatology and radiology. Guideline summaries cover cardiology, endocrinology, nephrology (one) and pulmonology. Other specialties still show meeting names without dates.
+- All 25 specialties now have at least one dated meeting and at least one hand-checked guideline update (checked 19 Dec 2026). Meetings with only one entry so far: hematology (EHA), neurology (AAN), internal medicine, geriatrics, surgery and ENT. Dates for 2027 meetings that societies have not announced yet are left out rather than guessed. Most guideline entries without a DOI or PMC link open the publisher's page.
 - Guideline papers found daily in PubMed also appear on the page, clearly marked as not hand-checked.
 - When you update the site, upload `data/guidelines.json` into the existing `data` folder. Do not upload `data/papers.json`.
 
@@ -100,4 +100,10 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 
 ## Version 0.9.2
 - **Phone home page in clear parts:** a switch at the top of the home page on phones chooses News (top story and more news), Your specialties (headlines from the specialties you follow), or Latest research. Specialty pages get Papers and Meetings and guidelines. Computers keep the side-by-side layout.
+
+## Version 0.10
+- **First-visit tour:** the first time someone opens VadeMed, a guided tour circles each part of the app (search, update, specialties, home parts, Saved, Research gaps, Meetings and guidelines, a paper, Settings) with a card that says what it does, a "Step 3 of 10" counter, progress bars, Next, Back and Skip. Keyboard works too (arrow keys, Esc). People who already have saved papers or settings are not interrupted. Replay it from Settings > About > Take the tour again.
+- **Meetings and guidelines:** every specialty now has verified 2027 meeting dates and 2025–2026 guideline updates, each written in short own-words points with a source link.
+- **Dates:** a guideline `d` can now be a year only (`"2026"`) when the exact month is not known.
+- **AI:** a **Share to app…** button (where the phone or browser offers sharing) sends the full prompt to any AI app you have installed, and **Settings > AI helper > Other** works with any OpenAI-compatible service (for example OpenRouter or Groq) using its address, a key and a model name.
 
