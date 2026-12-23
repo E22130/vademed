@@ -111,3 +111,9 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 
 ## 0.11
 Loading state instead of sample data; scroll lock behind menus; phone width fix; tab strip; specialty list in alphabetical columns; page transitions.
+
+## 0.12
+Fixed text not wrapping (class clash), phone PDF width, PubMed topic search, mixed latest feed, source link moved up.
+
+## 0.13
+Ask about these papers: after a topic search, answers come only from the retrieved abstracts, with numbered citations. Uses your AI key (or Chrome on-device).
