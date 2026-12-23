@@ -416,6 +416,14 @@ def _stale(stamp, days):
         return True
 
 
+def split(folder, data):
+    """lite.json (lists, no abstracts) loads first; abs.json (abstracts by id) follows."""
+    lite = dict(data, papers=[{k: v for k, v in p.items() if k != "a"} for p in data["papers"]])
+    for name, obj in (("lite.json", lite), ("abs.json", {str(p["id"]): p.get("a", "") for p in data["papers"]})):
+        with open(os.path.join(folder, name), "w", encoding="utf8") as f:
+            json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+
+
 def main():
     found = {}
     for name, fn in (("PubMed", pubmed), ("medRxiv", medrxiv)):
@@ -458,6 +466,8 @@ def main():
     with open(OUT, "w", encoding="utf8") as f:
         json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "count": len(papers),
                    "papers": papers, "news": news, "gaps": gaps, "gapsUpdated": gaps_at}, f, ensure_ascii=False, separators=(",", ":"))
+    with open(OUT, encoding="utf8") as f:
+        split(os.path.dirname(OUT), json.load(f))
     print("Saved", len(papers), "papers and", len(news), "news items")
 
 

@@ -117,3 +117,9 @@ Fixed text not wrapping (class clash), phone PDF width, PubMed topic search, mix
 
 ## 0.13
 Ask about these papers: after a topic search, answers come only from the retrieved abstracts, with numbered citations. Uses your AI key (or Chrome on-device).
+
+## 0.14
+Vadey: shared assistant via a Cloudflare Worker (worker.js, Workers AI binding named AI). Put the Worker address in data/assistant.json, then run the workflow.
+
+## 0.15
+Daily job also writes data/lite.json and data/abs.json (generated at each run, not uploaded). The page falls back to papers.json.
