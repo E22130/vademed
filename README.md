@@ -129,3 +129,6 @@ Preview buttons redesigned; Explain simply runs in one tap using saved level/lan
 
 ## 0.17
 Renamed to VadeyMed (address unchanged). Floating Vadey assistant answering from MedlinePlus, StatPearls summaries and PubMed reviews (Wikipedia only as a fallback).
+
+## 0.18
+Vadey also reads FDA drug labels (openFDA) and open-access full text (Europe PMC). Continue-where-you-stopped button, New markers, followed topics, notes on saved papers, study appraisal.
