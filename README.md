@@ -123,3 +123,6 @@ Vadey: shared assistant via a Cloudflare Worker (worker.js, Workers AI binding n
 
 ## 0.15
 Daily job also writes data/lite.json and data/abs.json (generated at each run, not uploaded). The page falls back to papers.json.
+
+## 0.16
+Preview buttons redesigned; Explain simply runs in one tap using saved level/language; Markdown rendering; Worker address accepted with or without https://.
