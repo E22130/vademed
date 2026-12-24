@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VadeMed daily pipeline: PubMed + medRxiv -> data/papers.json (standard library only)."""
+"""VadeyMed daily pipeline: PubMed + medRxiv -> data/papers.json (standard library only)."""
 import datetime as dt, email.utils, hashlib, html, json, math, os, re, sys, time
 import urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
@@ -63,7 +63,7 @@ def get(url, params=None, tries=3):
         url += "?" + urllib.parse.urlencode(params)
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "VadeMed/1.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "VadeyMed/1.0"})
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read()
         except Exception as e:  # network hiccup: wait and retry

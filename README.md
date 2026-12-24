@@ -1,4 +1,4 @@
-# VadeMed
+# VadeyMed
 
 Free medical-research reader. A GitHub Action fetches new papers every day (PubMed + medRxiv), saves them to `data/papers.json`, and publishes the site with GitHub Pages. No server, no login, no cost.
 
@@ -7,7 +7,7 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 2. Unzip this folder. In the new repository click **Add file > Upload files** and drag in everything inside the folder (`index.html`, `data`, `scripts`, `README.md`). Commit.
 3. The hidden `.github` folder may not drag in. If it is missing: **Add file > Create new file**, type `.github/workflows/update.yml` as the name, paste the contents of that file from this folder, and commit.
 4. Open **Settings > Pages**. Under **Source** choose **GitHub Actions**.
-5. Open the **Actions** tab, click **Update VadeMed**, then **Run workflow**. The first run takes a few minutes.
+5. Open the **Actions** tab, click **Update VadeyMed**, then **Run workflow**. The first run takes a few minutes.
 6. Your site is at `https://YOUR-USERNAME.github.io/vademed/`. After this it updates itself every day.
 
 ## Optional
@@ -18,7 +18,7 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 - Papers are tagged to specialties by MeSH terms plus keywords, so some papers land in a wrong or extra specialty. Tagging will be refined.
 - "Open access" currently means a free full-text copy exists on PubMed Central. The PDF viewer (Stage 4) will check the exact licence.
 - Summaries are picked from each abstract's method, result and conclusion sentences. They are not written by AI.
-- Abstracts belong to their publishers. VadeMed shows them for education and links to the source.
+- Abstracts belong to their publishers. VadeyMed shows them for education and links to the source.
 - Papers stay for 21 days, then drop off. Saved papers are kept in your own browser and never expire.
 
 ## News, the update button and the top story
@@ -32,7 +32,7 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 - 25 specialties are covered. Geriatrics, hematology, rheumatology, urology, ENT, anesthesiology and allergy & immunology were added; their pages fill after the next run.
 
 ## Version 0.4 (stages 3c and 4)
-- **Brand:** the logo is the open-book mark (`vademed-logo.svg`) and the default accent matches it: VadeMed teal `#0E7C91`. Change the accent in Settings > Appearance; the logo keeps its own colour. The browser-tab icon is built into `index.html`, so no extra file is needed.
+- **Brand:** the logo is the open-book mark (`vademed-logo.svg`) and the default accent matches it: VadeyMed teal `#0E7C91`. Change the accent in Settings > Appearance; the logo keeps its own colour. The browser-tab icon is built into `index.html`, so no extra file is needed.
 - **Settings:** theme (dark, light, auto), accent colours, interface size, spacing, page width, language, reader night mode, followed specialties, hide preprints, citation style, export/import, data tools, about page.
 - **Reader:** "Read paper" in a paper's panel opens the full text (from Europe PMC, open-access papers only) with an outline, find-in-paper, text size and night mode, or a PDF view. Papers without free full text show the abstract and a source link.
 - **Citations:** Vancouver, APA or BibTeX from the paper panel and the saved list. Papers fetched before this update lack author data until they are refreshed by later runs.
@@ -71,7 +71,7 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 
 ## Version 0.8: polish, offline, install (stage 8)
 - **Find free full text, rebuilt:** it now checks by itself when you open a paper that has a DOI but no free copy, runs both lookups at once, gives up after 8 seconds per service, shows a live "looking..." message with a seconds counter, and always ends with a clear result: found (opens in the reader), a free version on another site (link), none found, or could not check. Results are remembered in your browser.
-- **Install and offline:** `manifest.webmanifest`, `sw.js` and the `icons` folder make VadeMed installable (Settings > About > Install, or the browser's install icon). Offline it shows the last saved data. **Needed once:** in `.github/workflows/update.yml`, in the step that copies files into `_site`, add the line `cp -r manifest.webmanifest sw.js icons _site/` (same indentation as the neighbouring `cp` lines), then run the workflow.
+- **Install and offline:** `manifest.webmanifest`, `sw.js` and the `icons` folder make VadeyMed installable (Settings > About > Install, or the browser's install icon). Offline it shows the last saved data. **Needed once:** in `.github/workflows/update.yml`, in the step that copies files into `_site`, add the line `cp -r manifest.webmanifest sw.js icons _site/` (same indentation as the neighbouring `cp` lines), then run the workflow.
 - **Android app:** after the site is installable, open pwabuilder.com, enter the site address, and choose Android to download a package. It is the same website in an app shell, so updates reach the app automatically.
 - **Accessibility:** skip link, focus returns to where you were when a panel closes and is kept when it refreshes, screen-reader announcements for the free-text finder, labelled dialogs, menu state, and the keyboard shortcuts list now includes type-to-select.
 - **Models:** see `data/models.json`; edit it to change the suggested light model for each provider.
@@ -102,7 +102,7 @@ Free medical-research reader. A GitHub Action fetches new papers every day (PubM
 - **Phone home page in clear parts:** a switch at the top of the home page on phones chooses News (top story and more news), Your specialties (headlines from the specialties you follow), or Latest research. Specialty pages get Papers and Meetings and guidelines. Computers keep the side-by-side layout.
 
 ## Version 0.10
-- **First-visit tour:** the first time someone opens VadeMed, a guided tour circles each part of the app (search, update, specialties, home parts, Saved, Research gaps, Meetings and guidelines, a paper, Settings) with a card that says what it does, a "Step 3 of 10" counter, progress bars, Next, Back and Skip. Keyboard works too (arrow keys, Esc). People who already have saved papers or settings are not interrupted. Replay it from Settings > About > Take the tour again.
+- **First-visit tour:** the first time someone opens VadeyMed, a guided tour circles each part of the app (search, update, specialties, home parts, Saved, Research gaps, Meetings and guidelines, a paper, Settings) with a card that says what it does, a "Step 3 of 10" counter, progress bars, Next, Back and Skip. Keyboard works too (arrow keys, Esc). People who already have saved papers or settings are not interrupted. Replay it from Settings > About > Take the tour again.
 - **Meetings and guidelines:** every specialty now has verified 2027 meeting dates and 2025–2026 guideline updates, each written in short own-words points with a source link.
 - **Dates:** a guideline `d` can now be a year only (`"2026"`) when the exact month is not known.
 - **AI:** a **Share to app…** button (where the phone or browser offers sharing) sends the full prompt to any AI app you have installed, and **Settings > AI helper > Other** works with any OpenAI-compatible service (for example OpenRouter or Groq) using its address, a key and a model name.
@@ -126,3 +126,6 @@ Daily job also writes data/lite.json and data/abs.json (generated at each run, n
 
 ## 0.16
 Preview buttons redesigned; Explain simply runs in one tap using saved level/language; Markdown rendering; Worker address accepted with or without https://.
+
+## 0.17
+Renamed to VadeyMed (address unchanged). Floating Vadey assistant answering from MedlinePlus, StatPearls summaries and PubMed reviews (Wikipedia only as a fallback).

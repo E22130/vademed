@@ -1,7 +1,7 @@
 {
  "id": "./",
- "name": "VadeMed",
- "short_name": "VadeMed",
+ "name": "VadeyMed",
+ "short_name": "VadeyMed",
  "description": "Free medical research reader: daily papers by specialty, summaries, guidelines and meetings.",
  "start_url": "./",
  "scope": "./",
