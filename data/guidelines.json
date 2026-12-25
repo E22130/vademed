@@ -566,6 +566,72 @@
    "w": "Chicago, USA",
    "url": "https://www.rsna.org/annual-meeting",
    "note": "Two weeks earlier than usual: it ends the week before US Thanksgiving."
+  },
+  {
+   "s": [
+    "hematology"
+   ],
+   "n": "69th ASH Annual Meeting and Exposition",
+   "o": "American Society of Hematology",
+   "start": "2027-12-04",
+   "end": "2027-12-07",
+   "w": "San Diego, USA",
+   "url": "https://www.hematology.org/meetings/annual-meeting"
+  },
+  {
+   "s": [
+    "neurology"
+   ],
+   "n": "EAN Congress 2027",
+   "o": "European Academy of Neurology",
+   "start": "2027-06-12",
+   "end": "2027-06-15",
+   "w": "Gothenburg, Sweden",
+   "url": "https://www.ean.org/congress2027"
+  },
+  {
+   "s": [
+    "geriatrics"
+   ],
+   "n": "EuGMS 2027 Congress",
+   "o": "European Geriatric Medicine Society",
+   "start": "2027-09-22",
+   "end": "2027-09-24",
+   "w": "Florence, Italy",
+   "url": "https://www.eugms.org/events/eugms-congress"
+  },
+  {
+   "s": [
+    "internal"
+   ],
+   "n": "European Congress of Internal Medicine 2027",
+   "o": "European Federation of Internal Medicine",
+   "start": "2027-03-31",
+   "end": "2027-04-03",
+   "w": "Paris, France",
+   "url": "https://efim.org/events/congresses/european-congress-internal-medicine-ecim-2027"
+  },
+  {
+   "s": [
+    "ent"
+   ],
+   "n": "9th Congress of European ORL-HNS",
+   "o": "Confederation of European ORL-HNS",
+   "start": "2028-09-16",
+   "end": "2028-09-20",
+   "w": "Berlin, Germany",
+   "url": "https://ceorlhns.org/events/all-events"
+  },
+  {
+   "s": [
+    "surgery"
+   ],
+   "n": "International Surgical Week 2028",
+   "o": "International Society of Surgery",
+   "start": "2028-03-26",
+   "end": "2028-03-30",
+   "w": "Cape Town, South Africa",
+   "url": "https://web.iss-sic.com/"
   }
  ],
  "guidelines": [
