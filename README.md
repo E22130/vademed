@@ -132,3 +132,12 @@ Renamed to VadeyMed (address unchanged). Floating Vadey assistant answering from
 
 ## 0.18
 Vadey also reads FDA drug labels (openFDA) and open-access full text (Europe PMC). Continue-where-you-stopped button, New markers, followed topics, notes on saved papers, study appraisal.
+
+## 0.19
+Fixed Home crashing after following a topic; removed the continue button; Vadey searches with its own keywords across PubMed, Europe PMC, StatPearls, MedlinePlus, FDA labels and EMA (data/ema.json, built by the daily job).
+
+## 0.19.1
+Fixed a second name clash: topic-search Ask buttons and the ChatGPT/Claude/Gemini buttons triggered each other.
+
+## 0.20
+Topic search: guidelines and reviews (last 5 years, any year if too few) above the newest papers. Vadey prefers recent evidence. Older dates show the year.

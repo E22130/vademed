@@ -424,6 +424,34 @@ def split(folder, data):
             json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
 
 
+EMA_URL = "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json"
+
+
+def ema(folder, raw=None):
+    """Authorised EU medicines and what they are approved for (source: European Medicines Agency)."""
+    try:
+        if raw is None:
+            req = urllib.request.Request(EMA_URL, headers={"User-Agent": "VadeyMed"})
+            raw = urllib.request.urlopen(req, timeout=60).read()
+        data = json.loads(raw.decode("utf-8-sig"))
+        rows = data if isinstance(data, list) else data.get("data", [])
+        out = []
+        for r in rows:
+            text = re.sub(r"<[^>]+>|\s+", " ", r.get("therapeutic_indication") or "").strip()
+            if not text or str(r.get("category") or "Human").lower() != "human":
+                continue
+            if str(r.get("medicine_status") or "Authorised").lower() != "authorised":
+                continue
+            out.append({"n": r.get("name_of_medicine") or r.get("medicine_name") or "", "s": r.get("active_substance") or "",
+                        "i": text[:1400], "u": r.get("medicine_url") or ""})
+        if out:
+            with open(os.path.join(folder, "ema.json"), "w", encoding="utf8") as fh:
+                json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
+        print("EMA medicines:", len(out))
+    except Exception as e:  # the site still works without it
+        print("EMA feed failed:", e)
+
+
 def main():
     found = {}
     for name, fn in (("PubMed", pubmed), ("medRxiv", medrxiv)):
@@ -468,6 +496,7 @@ def main():
                    "papers": papers, "news": news, "gaps": gaps, "gapsUpdated": gaps_at}, f, ensure_ascii=False, separators=(",", ":"))
     with open(OUT, encoding="utf8") as f:
         split(os.path.dirname(OUT), json.load(f))
+    ema(os.path.dirname(OUT))
     print("Saved", len(papers), "papers and", len(news), "news items")
 
 
